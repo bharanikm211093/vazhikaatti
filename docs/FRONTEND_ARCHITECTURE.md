@@ -264,7 +264,7 @@ Until keys exist, the sign-in screen shows those options as "coming soon" rather
 **Rendering and loading:**
 - **SSR first paint** for the shell pages, with hydration on top.
 - **Network-first navigations** in the service worker: SSR when online, cached app shell when offline.
-- **Small initial load:** about 50 KB compressed for the shell. Each microfrontend loads only when its route is opened. Shared Angular / RxJS / `@vk/*` are downloaded once and shared by all remotes.
+- **Small initial load:** about 340 KB compressed on the first visit (shell, Angular and the first screen), then cached. Each microfrontend loads only when its route is opened. Shared Angular / RxJS / `@vk/*` are downloaded once and shared by all remotes.
 - **Compression and caching:** Brotli for every text asset; immutable hashed bundles.
 
 **Offline:**
@@ -296,7 +296,7 @@ Until keys exist, the sign-in screen shows those options as "coming soon" rather
 
 ## 15. Known limits
 
-- **Text:** screen text in the domain microfrontends is English, with headings and navigation in English, Hindi and Tamil. The voice assistant itself works in 23 languages, with AI translation when a key is set.
+- **Text:** the voice assistant, navigation, headings and service details are in 23 languages (20 of them AI-translated ahead of time and checked automatically). The detailed guides inside the domain microfrontends are in English.
 - **Sign-in:** local only; OTP and DigiLocker need keys (see Section 10).
 - **Content:** guides, schemes and fees are **sample data** written from general knowledge. Each links to its official source and must be verified before real use.
 - **Offline voice:** speech recognition comes from the browser and needs a network in Chrome. Offline, the typed conversation and checklists still work.

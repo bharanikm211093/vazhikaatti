@@ -336,7 +336,7 @@ Every journey has the same five stages, so citizens learn the pattern once:
 
 ## 10. Design system
 
-The prototype's `public/styles.css` implements v2 of this system.
+The prototype's `libs/ui` implements this system.
 
 **Principles:** Voice first · Mobile first · Accessibility first · Trust first · Simplicity first · Citizen first.
 
@@ -563,7 +563,7 @@ journey
 
 ## 18. Knowledge architecture
 
-**Unit of knowledge: the Service Card** (prototype: `public/data/services.json`):
+**Unit of knowledge: the Service Card** (prototype: `libs/assets/public/data/services.json`):
 
 ```
 ServiceCard {
@@ -1104,18 +1104,18 @@ These are **planning estimates (≈, INR) for budgeting conversations only.** Re
 
 | Blueprint component | Prototype today (this repo) |
 |---|---|
-| Voice AI layer | Browser `SpeechRecognition` + `speechSynthesis`, with natural-voice ranking (`public/js/app.js`) |
-| NLU: rules first | `public/js/nlu.js`: yes/no in many scripts, numbers, relative dates, intents, language switch |
+| Voice AI layer | Browser `SpeechRecognition` + `speechSynthesis`, with natural-voice ranking (`libs/voice`) |
+| NLU: rules first | `libs/core/src/lib/nlu.js`: yes/no in many scripts, numbers, relative dates, intents, language switch |
 | NLU: LLM fallback, structured output | `server/ai.js` → Claude with a typed JSON schema (only when a key is set) |
-| Journey engine | `public/js/engine.js` conversation state machine |
-| Service card / knowledge base | `public/data/services.json` (10 services; sample data, not yet verified) |
+| Journey engine | `libs/core/src/lib/engine.js` conversation state machine |
+| Service card / knowledge base | `libs/assets/public/data/services.json` (10 services; sample data, not yet verified) |
 | Eligibility and recommendation | Discovery in `engine.js` (3 questions → up to 3 schemes) |
 | Application wizard | Pre-filled form, edit by number, print to PDF |
 | Workflow and reminders | Next-step reminder stored on the device |
 | Trust and safety | Sensitive fields never asked by voice; official source line on cards; strict CSP and rate limits |
-| Multilingual framework | 23 languages (`public/js/i18n.js`); built-in en/hi/ta text; AI translation cached for others |
-| PWA, offline | `public/sw.js`, manifest, offline checklist |
-| Design system | `public/styles.css` tokens (Section 10) |
+| Multilingual framework | 23 languages (`libs/core/src/lib/i18n.js` and `libs/assets/public/data/lang`); all text ready-made, no key needed |
+| PWA, offline | Angular service worker, manifest, offline checklist |
+| Design system | `libs/ui` tokens (Section 10) |
 
 ## Appendix B · Microservice catalogue
 

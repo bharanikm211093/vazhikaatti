@@ -11,7 +11,8 @@
       "!{projectRoot}/**/*.spec.ts"
     ],
     "sharedGlobals": [
-      "{workspaceRoot}/tsconfig.base.json"
+      "{workspaceRoot}/tsconfig.base.json",
+      "{workspaceRoot}/libs/assets/public/**/*"
     ]
   },
   "targetDefaults": {

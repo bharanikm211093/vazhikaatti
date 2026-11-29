@@ -228,6 +228,7 @@ export class VoicePage {
   }
 
   private listen() {
+    this.showLatest(true);
     if (this.thinking() || !this.convo) return;
     this.sub?.unsubscribe();
     this.sub = this.speech.listen(this.lang.code()).subscribe({
@@ -329,6 +330,7 @@ export class VoicePage {
           break;
         case 'chips':
           this.chips.set(a['chips']);
+          this.showLatest();
           break;
         case 'services':
           this.push({ kind: 'home', id: 0, items: a['items'] });
@@ -391,8 +393,37 @@ export class VoicePage {
   private push(entry: Entry) {
     entry.id = this.nextId++;
     this.entries.update((list) => [...list, entry]);
-    queueMicrotask(() => requestAnimationFrame(() => this.log()?.nativeElement.lastElementChild?.scrollIntoView({ behavior: 'smooth', block: entry.kind === 'card' || entry.kind === 'form' ? 'start' : 'end' })));
+    this.showLatest();
   }
+
+  /**
+   * Bring the newest message into view, above the mic bar and its quick replies. While an answer or a form is
+   * being read out, stay on it; the question that follows is shown when the microphone opens (`question`).
+   */
+  private showLatest(question = false) {
+    clearTimeout(this.scrollTimer);
+    this.scrollTimer = setTimeout(() => {
+      const log = this.log()?.nativeElement;
+      let last = log?.lastElementChild as HTMLElement | null | undefined;
+      const dock = log?.parentElement?.querySelector<HTMLElement>('.dock');
+      if (!last || !dock || last.classList.contains('home')) return;
+      if (!question) {
+        for (let el: Element | null = last; el && !el.matches('.msg.user'); el = el.previousElementSibling) {
+          if (el.matches('.card')) {
+            last = el as HTMLElement;
+            break;
+          }
+        }
+      }
+      const top = last.matches('.card');
+      last.style.scrollMarginTop = '124px';
+      // Measured from where the bar sticks, not from where it happens to be while the page scrolls.
+      const stuckAt = parseFloat(getComputedStyle(dock).bottom) || 0;
+      last.style.scrollMarginBottom = `${dock.offsetHeight + stuckAt + 8}px`;
+      last.scrollIntoView({ behavior: 'smooth', block: top ? 'start' : 'end' });
+    }, 80); // after Angular has drawn the message and the quick replies
+  }
+  private scrollTimer?: ReturnType<typeof setTimeout>;
 
   private notice(text: string, icon = 'info') {
     this.push({ kind: 'notice', id: 0, text, icon });
