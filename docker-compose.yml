@@ -5,7 +5,7 @@ services:
       - "3000:3000"
     environment:
       PORT: "3000"
-      # Optional. Without a key the app runs in rule-based mode (English, Hindi, Tamil text).
+      # Every key is optional: without any, the app runs rule-based in all 23 languages.
       # Optional. Wispr Flow speech-to-text; without it the browser recogniser is used.
       WISPR_API_KEY: ${WISPR_API_KEY:-}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}

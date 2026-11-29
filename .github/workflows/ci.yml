@@ -35,7 +35,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: docker compose up -d --build
+      - name: docker compose up
+        shell: bash
+        run: |
+          set -o pipefail
+          BUILDKIT_PROGRESS=plain docker compose up -d --build 2>&1 | tee build.log || { echo "::error title=docker build::$(grep -v -E 'NX|^$' build.log | tail -60 | cut -c1-300 | sed 's/%/%25/g' | awk '{printf "%s%%0A",$0}')"; exit 1; }
       - name: The app answers on port 3000 without any key
         run: |
           for i in $(seq 1 60); do curl -fsS http://localhost:3000/api/health && break; sleep 2; done
