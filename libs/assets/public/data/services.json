@@ -1,0 +1,2396 @@
+{
+  "note": "SAMPLE DATA for the prototype. Rules, fees and offices change and differ by state: verify against official sources (myScheme, state portals) before relying on them.",
+  "lastVerified": "2026-11",
+  "languageCodes": [
+    "en",
+    "hi",
+    "bn",
+    "mr",
+    "te",
+    "ta",
+    "gu",
+    "ur",
+    "kn",
+    "or",
+    "ml",
+    "pa",
+    "as",
+    "mai",
+    "sat",
+    "ks",
+    "ne",
+    "sd",
+    "kok",
+    "doi",
+    "mni",
+    "brx",
+    "sa"
+  ],
+  "questions": {
+    "state": {
+      "type": "text",
+      "ask": {
+        "en": "Which state do you live in?",
+        "hi": "आप किस राज्य में रहते हैं?",
+        "ta": "நீங்கள் எந்த மாநிலத்தில் வசிக்கிறீர்கள்?"
+      },
+      "label": {
+        "en": "State",
+        "hi": "राज्य",
+        "ta": "மாநிலம்"
+      }
+    },
+    "district": {
+      "type": "text",
+      "ask": {
+        "en": "Which district?",
+        "hi": "कौन सा ज़िला?",
+        "ta": "எந்த மாவட்டம்?"
+      },
+      "label": {
+        "en": "District",
+        "hi": "ज़िला",
+        "ta": "மாவட்டம்"
+      }
+    },
+    "applicant_name": {
+      "type": "text",
+      "ask": {
+        "en": "What is the applicant's full name?",
+        "hi": "आवेदक का पूरा नाम क्या है?",
+        "ta": "விண்ணப்பதாரரின் முழுப் பெயர் என்ன?"
+      },
+      "label": {
+        "en": "Applicant's name",
+        "hi": "आवेदक का नाम",
+        "ta": "விண்ணப்பதாரர் பெயர்"
+      }
+    },
+    "date_of_birth": {
+      "type": "date",
+      "ask": {
+        "en": "What is the baby's date of birth?",
+        "hi": "बच्चे की जन्म तारीख क्या है?",
+        "ta": "குழந்தையின் பிறந்த தேதி என்ன?"
+      },
+      "label": {
+        "en": "Date of birth",
+        "hi": "जन्म तारीख",
+        "ta": "பிறந்த தேதி"
+      }
+    },
+    "birth_place": {
+      "type": "choice",
+      "ask": {
+        "en": "Where was the baby born: at home or in a hospital?",
+        "hi": "बच्चे का जन्म कहाँ हुआ: घर पर या अस्पताल में?",
+        "ta": "குழந்தை எங்கே பிறந்தது: வீட்டிலா, மருத்துவமனையிலா?"
+      },
+      "label": {
+        "en": "Place of birth",
+        "hi": "जन्म का स्थान",
+        "ta": "பிறந்த இடம்"
+      },
+      "options": [
+        {
+          "id": "home",
+          "label": {
+            "en": "Home",
+            "hi": "घर",
+            "ta": "வீடு"
+          },
+          "keywords": [
+            "home",
+            "house",
+            "ghar",
+            "घर",
+            "veedu",
+            "veetla",
+            "veettil",
+            "வீட்டில்",
+            "வீட்ல",
+            "வீடு",
+            "வீட்டு"
+          ]
+        },
+        {
+          "id": "hospital",
+          "label": {
+            "en": "Hospital",
+            "hi": "अस्पताल",
+            "ta": "மருத்துவமனை"
+          },
+          "keywords": [
+            "hospital",
+            "aspatal",
+            "अस्पताल",
+            "हॉस्पिटल",
+            "दवाखाना",
+            "மருத்துவமனை",
+            "ஆஸ்பத்திரி",
+            "ஹாஸ்பிட்டல்",
+            "hospitalla",
+            "clinic"
+          ]
+        }
+      ]
+    },
+    "mother_name": {
+      "type": "text",
+      "ask": {
+        "en": "What is the mother's name?",
+        "hi": "माँ का नाम क्या है?",
+        "ta": "தாயின் பெயர் என்ன?"
+      },
+      "label": {
+        "en": "Mother's name",
+        "hi": "माँ का नाम",
+        "ta": "தாயின் பெயர்"
+      }
+    },
+    "deceased_name": {
+      "type": "text",
+      "ask": {
+        "en": "What was the full name of the person who died?",
+        "hi": "जिनकी मृत्यु हुई, उनका पूरा नाम क्या था?",
+        "ta": "இறந்தவரின் முழுப் பெயர் என்ன?"
+      },
+      "label": {
+        "en": "Name of the deceased",
+        "hi": "मृतक का नाम",
+        "ta": "இறந்தவர் பெயர்"
+      }
+    },
+    "date_of_death": {
+      "type": "date",
+      "ask": {
+        "en": "What was the date of death?",
+        "hi": "मृत्यु की तारीख क्या थी?",
+        "ta": "இறந்த தேதி என்ன?"
+      },
+      "label": {
+        "en": "Date of death",
+        "hi": "मृत्यु की तारीख",
+        "ta": "இறந்த தேதி"
+      }
+    },
+    "death_place": {
+      "type": "choice",
+      "ask": {
+        "en": "Where did the death happen: at home or in a hospital?",
+        "hi": "मृत्यु कहाँ हुई: घर पर या अस्पताल में?",
+        "ta": "இறப்பு எங்கே நடந்தது: வீட்டிலா, மருத்துவமனையிலா?"
+      },
+      "label": {
+        "en": "Place of death",
+        "hi": "मृत्यु का स्थान",
+        "ta": "இறந்த இடம்"
+      },
+      "options": [
+        {
+          "id": "home",
+          "label": {
+            "en": "Home",
+            "hi": "घर",
+            "ta": "வீடு"
+          },
+          "keywords": [
+            "home",
+            "house",
+            "ghar",
+            "घर",
+            "veedu",
+            "veetla",
+            "வீட்டில்",
+            "வீட்ல",
+            "வீடு"
+          ]
+        },
+        {
+          "id": "hospital",
+          "label": {
+            "en": "Hospital",
+            "hi": "अस्पताल",
+            "ta": "மருத்துவமனை"
+          },
+          "keywords": [
+            "hospital",
+            "aspatal",
+            "अस्पताल",
+            "हॉस्पिटल",
+            "மருத்துவமனை",
+            "ஆஸ்பத்திரி",
+            "ஹாஸ்பிட்டல்"
+          ]
+        }
+      ]
+    },
+    "purpose": {
+      "type": "choice",
+      "ask": {
+        "en": "What do you need it for? Say 1 for education or scholarship, 2 for a job, 3 for a government scheme, or 4 for something else.",
+        "hi": "यह किस काम के लिए चाहिए? पढ़ाई या छात्रवृत्ति के लिए 1, नौकरी के लिए 2, सरकारी योजना के लिए 3, और कुछ और हो तो 4 बोलिए।",
+        "ta": "இது எதற்குத் தேவை? கல்வி அல்லது உதவித்தொகைக்கு 1, வேலைக்கு 2, அரசுத் திட்டத்துக்கு 3, வேறு எதற்காவது என்றால் 4 என்று சொல்லுங்கள்."
+      },
+      "label": {
+        "en": "Purpose",
+        "hi": "उद्देश्य",
+        "ta": "நோக்கம்"
+      },
+      "options": [
+        {
+          "id": "education",
+          "label": {
+            "en": "Education / scholarship",
+            "hi": "पढ़ाई / छात्रवृत्ति",
+            "ta": "கல்வி / உதவித்தொகை"
+          },
+          "keywords": [
+            "education",
+            "scholarship",
+            "school",
+            "college",
+            "padhai",
+            "पढ़ाई",
+            "शिक्षा",
+            "छात्रवृत्ति",
+            "स्कॉलरशिप",
+            "கல்வி",
+            "படிப்பு",
+            "ஸ்காலர்ஷிப்",
+            "உதவித்தொகை"
+          ]
+        },
+        {
+          "id": "job",
+          "label": {
+            "en": "Job",
+            "hi": "नौकरी",
+            "ta": "வேலை"
+          },
+          "keywords": [
+            "job",
+            "work",
+            "naukri",
+            "नौकरी",
+            "வேலை",
+            "வேலைக்கு"
+          ]
+        },
+        {
+          "id": "scheme",
+          "label": {
+            "en": "Government scheme",
+            "hi": "सरकारी योजना",
+            "ta": "அரசுத் திட்டம்"
+          },
+          "keywords": [
+            "scheme",
+            "yojana",
+            "योजना",
+            "திட்டம்",
+            "திட்டத்துக்கு"
+          ]
+        },
+        {
+          "id": "other",
+          "label": {
+            "en": "Other",
+            "hi": "अन्य",
+            "ta": "வேறு"
+          },
+          "keywords": [
+            "other",
+            "something else",
+            "anya",
+            "अन्य",
+            "कुछ और",
+            "வேறு"
+          ]
+        }
+      ]
+    },
+    "parent_certificate": {
+      "type": "yesno",
+      "ask": {
+        "en": "Does the father or mother already have a caste certificate?",
+        "hi": "क्या पिता या माँ के पास पहले से जाति प्रमाण पत्र है?",
+        "ta": "தந்தை அல்லது தாயிடம் ஏற்கனவே சாதிச் சான்றிதழ் இருக்கிறதா?"
+      },
+      "label": {
+        "en": "Parent has caste certificate",
+        "hi": "माता-पिता का जाति प्रमाण पत्र",
+        "ta": "பெற்றோரிடம் சாதிச் சான்றிதழ்"
+      }
+    },
+    "family_members": {
+      "type": "number",
+      "ask": {
+        "en": "How many people are in your family?",
+        "hi": "आपके परिवार में कितने लोग हैं?",
+        "ta": "உங்கள் குடும்பத்தில் எத்தனை பேர்?"
+      },
+      "label": {
+        "en": "Number of family members",
+        "hi": "परिवार के सदस्य",
+        "ta": "குடும்ப உறுப்பினர்கள்"
+      }
+    },
+    "kisan_need": {
+      "type": "choice",
+      "ask": {
+        "en": "What do you need? Say 1 for a new registration, 2 if your money has stopped, or 3 to check your status.",
+        "hi": "आपको क्या चाहिए? नए पंजीकरण के लिए 1, पैसा रुक गया हो तो 2, स्थिति देखने के लिए 3 बोलिए।",
+        "ta": "உங்களுக்கு என்ன வேண்டும்? புதிய பதிவுக்கு 1, பணம் நின்றுவிட்டால் 2, நிலையைப் பார்க்க 3 என்று சொல்லுங்கள்."
+      },
+      "label": {
+        "en": "Need",
+        "hi": "ज़रूरत",
+        "ta": "தேவை"
+      },
+      "options": [
+        {
+          "id": "new",
+          "label": {
+            "en": "New registration",
+            "hi": "नया पंजीकरण",
+            "ta": "புதிய பதிவு"
+          },
+          "keywords": [
+            "new",
+            "register",
+            "registration",
+            "naya",
+            "नया",
+            "पंजीकरण",
+            "रजिस्ट्रेशन",
+            "புதிய",
+            "பதிவு",
+            "ரிஜிஸ்டர்"
+          ]
+        },
+        {
+          "id": "stopped",
+          "label": {
+            "en": "Money stopped",
+            "hi": "पैसा रुक गया",
+            "ta": "பணம் நின்றுவிட்டது"
+          },
+          "keywords": [
+            "stopped",
+            "not received",
+            "not come",
+            "not coming",
+            "nahi aaya",
+            "नहीं आया",
+            "नहीं आई",
+            "रुक",
+            "रुका",
+            "बंद",
+            "வரவில்லை",
+            "வரல",
+            "வரலை",
+            "நின்று",
+            "நின்னு",
+            "கிடைக்கவில்லை"
+          ]
+        },
+        {
+          "id": "status",
+          "label": {
+            "en": "Check status",
+            "hi": "स्थिति देखें",
+            "ta": "நிலை பார்க்க"
+          },
+          "keywords": [
+            "status",
+            "check",
+            "स्थिति",
+            "स्टेटस",
+            "நிலை",
+            "ஸ்டேட்டஸ்"
+          ]
+        }
+      ]
+    },
+    "own_land": {
+      "type": "yesno",
+      "ask": {
+        "en": "Is the farm land in your name?",
+        "hi": "क्या खेती की ज़मीन आपके नाम पर है?",
+        "ta": "விவசாய நிலம் உங்கள் பெயரில் இருக்கிறதா?"
+      },
+      "label": {
+        "en": "Land in own name",
+        "hi": "ज़मीन अपने नाम पर",
+        "ta": "நிலம் சொந்தப் பெயரில்"
+      }
+    },
+    "age": {
+      "type": "number",
+      "ask": {
+        "en": "How old is the applicant?",
+        "hi": "आवेदक की उम्र कितनी है?",
+        "ta": "விண்ணப்பதாரரின் வயது என்ன?"
+      },
+      "label": {
+        "en": "Age",
+        "hi": "उम्र",
+        "ta": "வயது"
+      }
+    },
+    "bpl": {
+      "type": "yesno",
+      "ask": {
+        "en": "Do you have a BPL or priority ration card?",
+        "hi": "क्या आपके पास BPL या प्राथमिकता वाला राशन कार्ड है?",
+        "ta": "உங்களிடம் BPL அல்லது முன்னுரிமை ரேஷன் கார்டு இருக்கிறதா?"
+      },
+      "label": {
+        "en": "BPL / priority ration card",
+        "hi": "BPL / प्राथमिकता राशन कार्ड",
+        "ta": "BPL / முன்னுரிமை ரேஷன் கார்டு"
+      }
+    },
+    "study_level": {
+      "type": "choice",
+      "ask": {
+        "en": "What is the student studying? Say 1 for school up to class 10, 2 for class 11 or 12, or 3 for college.",
+        "hi": "छात्र क्या पढ़ रहा है? कक्षा 10 तक स्कूल के लिए 1, कक्षा 11 या 12 के लिए 2, कॉलेज के लिए 3 बोलिए।",
+        "ta": "மாணவர் என்ன படிக்கிறார்? 10ஆம் வகுப்பு வரை பள்ளி என்றால் 1, 11 அல்லது 12ஆம் வகுப்பு என்றால் 2, கல்லூரி என்றால் 3 என்று சொல்லுங்கள்."
+      },
+      "label": {
+        "en": "Studying in",
+        "hi": "पढ़ाई",
+        "ta": "படிப்பு"
+      },
+      "options": [
+        {
+          "id": "school",
+          "label": {
+            "en": "School (up to class 10)",
+            "hi": "स्कूल (कक्षा 10 तक)",
+            "ta": "பள்ளி (10ஆம் வகுப்பு வரை)"
+          },
+          "keywords": [
+            "school",
+            "स्कूल",
+            "பள்ளி",
+            "ஸ்கூல்"
+          ]
+        },
+        {
+          "id": "higher_secondary",
+          "label": {
+            "en": "Class 11 or 12",
+            "hi": "कक्षा 11 या 12",
+            "ta": "11 அல்லது 12ஆம் வகுப்பு"
+          },
+          "keywords": [
+            "11",
+            "12",
+            "11th",
+            "12th",
+            "eleventh",
+            "twelfth",
+            "plus two",
+            "ग्यारहवीं",
+            "बारहवीं",
+            "ப்ளஸ் டூ",
+            "பிளஸ் டூ"
+          ]
+        },
+        {
+          "id": "college",
+          "label": {
+            "en": "College",
+            "hi": "कॉलेज",
+            "ta": "கல்லூரி"
+          },
+          "keywords": [
+            "college",
+            "degree",
+            "university",
+            "कॉलेज",
+            "डिग्री",
+            "கல்லூரி",
+            "காலேஜ்",
+            "டிகிரி"
+          ]
+        }
+      ]
+    },
+    "category": {
+      "type": "choice",
+      "ask": {
+        "en": "Which category? Say 1 for SC, 2 for ST, 3 for OBC, 4 for minority, or 5 for general.",
+        "hi": "कौन सी श्रेणी? SC के लिए 1, ST के लिए 2, OBC के लिए 3, अल्पसंख्यक के लिए 4, सामान्य के लिए 5 बोलिए।",
+        "ta": "எந்தப் பிரிவு? SC என்றால் 1, ST என்றால் 2, OBC என்றால் 3, சிறுபான்மையினர் என்றால் 4, பொது என்றால் 5 என்று சொல்லுங்கள்."
+      },
+      "label": {
+        "en": "Category",
+        "hi": "श्रेणी",
+        "ta": "பிரிவு"
+      },
+      "options": [
+        {
+          "id": "sc",
+          "label": {
+            "en": "SC",
+            "hi": "अनुसूचित जाति (SC)",
+            "ta": "ஆதிதிராவிடர் (SC)"
+          },
+          "keywords": [
+            "sc",
+            "scheduled caste",
+            "एससी",
+            "अनुसूचित जाति",
+            "दलित",
+            "ஆதிதிராவிடர்",
+            "எஸ்சி"
+          ]
+        },
+        {
+          "id": "st",
+          "label": {
+            "en": "ST",
+            "hi": "अनुसूचित जनजाति (ST)",
+            "ta": "பழங்குடியினர் (ST)"
+          },
+          "keywords": [
+            "st",
+            "scheduled tribe",
+            "tribal",
+            "adivasi",
+            "एसटी",
+            "जनजाति",
+            "आदिवासी",
+            "பழங்குடி",
+            "எஸ்டி"
+          ]
+        },
+        {
+          "id": "obc",
+          "label": {
+            "en": "OBC",
+            "hi": "पिछड़ा वर्ग (OBC)",
+            "ta": "பிற்படுத்தப்பட்டோர் (OBC)"
+          },
+          "keywords": [
+            "obc",
+            "backward",
+            "ओबीसी",
+            "पिछड़ा",
+            "பிற்படுத்தப்பட்ட",
+            "ஓபிசி",
+            "bc",
+            "mbc"
+          ]
+        },
+        {
+          "id": "minority",
+          "label": {
+            "en": "Minority",
+            "hi": "अल्पसंख्यक",
+            "ta": "சிறுபான்மையினர்"
+          },
+          "keywords": [
+            "minority",
+            "muslim",
+            "christian",
+            "sikh",
+            "अल्पसंख्यक",
+            "சிறுபான்மை"
+          ]
+        },
+        {
+          "id": "general",
+          "label": {
+            "en": "General",
+            "hi": "सामान्य",
+            "ta": "பொது"
+          },
+          "keywords": [
+            "general",
+            "open",
+            "सामान्य",
+            "जनरल",
+            "பொது",
+            "ஜெனரல்"
+          ]
+        }
+      ]
+    },
+    "address_proof": {
+      "type": "yesno",
+      "ask": {
+        "en": "Do you have a document with your new address in your name, like a ration card, bank passbook or electricity bill?",
+        "hi": "क्या आपके नाम पर नए पते वाला कोई दस्तावेज़ है, जैसे राशन कार्ड, बैंक पासबुक या बिजली बिल?",
+        "ta": "உங்கள் பெயரில் புதிய முகவரி உள்ள ஆவணம் ஏதாவது இருக்கிறதா? ரேஷன் கார்டு, வங்கிப் பாஸ்புக் அல்லது மின் கட்டண ரசீது போல?"
+      },
+      "label": {
+        "en": "Has new address proof",
+        "hi": "नए पते का प्रमाण",
+        "ta": "புதிய முகவரிச் சான்று"
+      }
+    },
+    "mobile_linked": {
+      "type": "yesno",
+      "ask": {
+        "en": "Is your mobile number linked to your Aadhaar?",
+        "hi": "क्या आपका मोबाइल नंबर आधार से जुड़ा है?",
+        "ta": "உங்கள் மொபைல் எண் ஆதாருடன் இணைக்கப்பட்டுள்ளதா?"
+      },
+      "label": {
+        "en": "Mobile linked to Aadhaar",
+        "hi": "मोबाइल आधार से जुड़ा",
+        "ta": "மொபைல் ஆதாருடன் இணைப்பு"
+      }
+    },
+    "for_whom": {
+      "type": "choice",
+      "ask": {
+        "en": "Who is this for? Say 1 for yourself, 2 for someone in your family, or 3 for someone else.",
+        "hi": "यह किसके लिए है? अपने लिए 1, परिवार के किसी व्यक्ति के लिए 2, किसी और के लिए 3 बोलिए।",
+        "ta": "இது யாருக்கு? உங்களுக்கு என்றால் 1, குடும்பத்தினருக்கு 2, வேறு ஒருவருக்கு 3 என்று சொல்லுங்கள்."
+      },
+      "label": {
+        "en": "For whom",
+        "hi": "किसके लिए",
+        "ta": "யாருக்கு"
+      },
+      "options": [
+        {
+          "id": "self",
+          "label": {
+            "en": "Myself",
+            "hi": "अपने लिए",
+            "ta": "எனக்கு"
+          },
+          "keywords": [
+            "myself",
+            "for me",
+            "mine",
+            "my own",
+            "अपने लिए",
+            "मेरे लिए",
+            "मुझे",
+            "எனக்கு",
+            "எனக்காக",
+            "நான்"
+          ]
+        },
+        {
+          "id": "family",
+          "label": {
+            "en": "Family member",
+            "hi": "परिवार",
+            "ta": "குடும்பத்தினர்"
+          },
+          "keywords": [
+            "family",
+            "my father",
+            "my mother",
+            "my wife",
+            "my husband",
+            "my son",
+            "my daughter",
+            "my baby",
+            "my grandmother",
+            "my grandfather",
+            "परिवार",
+            "पिता",
+            "पापा",
+            "माँ",
+            "मां",
+            "पत्नी",
+            "पति",
+            "बेटा",
+            "बेटी",
+            "दादी",
+            "குடும்பம்",
+            "குடும்பத்தினர்",
+            "அப்பா",
+            "அம்மா",
+            "மனைவி",
+            "கணவர்",
+            "மகன்",
+            "மகள்",
+            "குழந்தை",
+            "பாட்டி",
+            "தாத்தா"
+          ]
+        },
+        {
+          "id": "other",
+          "label": {
+            "en": "Someone else",
+            "hi": "कोई और",
+            "ta": "வேறு ஒருவர்"
+          },
+          "keywords": [
+            "someone else",
+            "neighbour",
+            "neighbor",
+            "friend",
+            "other",
+            "कोई और",
+            "पड़ोसी",
+            "दोस्त",
+            "வேறு",
+            "நண்பர்",
+            "பக்கத்து"
+          ]
+        }
+      ]
+    },
+    "applied_before": {
+      "type": "choice",
+      "ask": {
+        "en": "Have you applied for it already? Say 1 for not yet, 2 if you applied and are waiting, or 3 if it was rejected.",
+        "hi": "क्या आपने पहले आवेदन किया है? अभी नहीं तो 1, किया है और इंतज़ार है तो 2, नामंज़ूर हुआ तो 3 बोलिए।",
+        "ta": "ஏற்கனவே விண்ணப்பித்தீர்களா? இன்னும் இல்லை என்றால் 1, விண்ணப்பித்துக் காத்திருந்தால் 2, நிராகரிக்கப்பட்டால் 3 என்று சொல்லுங்கள்."
+      },
+      "label": {
+        "en": "Applied before",
+        "hi": "पहले आवेदन",
+        "ta": "முன் விண்ணப்பம்"
+      },
+      "options": [
+        {
+          "id": "no",
+          "label": {
+            "en": "Not yet",
+            "hi": "अभी नहीं",
+            "ta": "இன்னும் இல்லை"
+          },
+          "keywords": [
+            "not yet",
+            "no",
+            "first time",
+            "never",
+            "अभी नहीं",
+            "नहीं",
+            "पहली बार",
+            "இல்லை",
+            "இன்னும் இல்லை",
+            "முதல் முறை"
+          ]
+        },
+        {
+          "id": "waiting",
+          "label": {
+            "en": "Applied, waiting",
+            "hi": "आवेदन किया, इंतज़ार है",
+            "ta": "விண்ணப்பித்துக் காத்திருக்கிறேன்"
+          },
+          "keywords": [
+            "waiting",
+            "pending",
+            "applied already",
+            "already applied",
+            "इंतज़ार",
+            "इंतजार",
+            "लंबित",
+            "காத்திருக்கிறேன்",
+            "நிலுவையில்"
+          ]
+        },
+        {
+          "id": "rejected",
+          "label": {
+            "en": "It was rejected",
+            "hi": "नामंज़ूर हुआ",
+            "ta": "நிராகரிக்கப்பட்டது"
+          },
+          "keywords": [
+            "rejected",
+            "refused",
+            "cancelled",
+            "नामंज़ूर",
+            "नामंजूर",
+            "खारिज",
+            "रिजेक्ट",
+            "நிராகரி",
+            "ரத்து"
+          ]
+        }
+      ]
+    }
+  },
+  "services": [
+    {
+      "id": "birth_certificate",
+      "icon": "👶",
+      "name": {
+        "en": "Birth certificate",
+        "hi": "जन्म प्रमाण पत्र",
+        "ta": "பிறப்புச் சான்றிதழ்"
+      },
+      "keywords": [
+        "birth certificate",
+        "birth",
+        "born",
+        "baby",
+        "newborn",
+        "janam",
+        "janm",
+        "paida",
+        "जन्म",
+        "पैदा",
+        "बच्चा",
+        "बच्चे",
+        "बच्ची",
+        "शिशु",
+        "பிறப்பு",
+        "பிறந்த",
+        "பிறந்தது",
+        "பொறந்துச்சு",
+        "பொறந்த",
+        "குழந்தை",
+        "கொழந்தை",
+        "kuzhandhai",
+        "porandhuchu",
+        "pirappu"
+      ],
+      "questions": [
+        "state",
+        "district",
+        "date_of_birth",
+        "birth_place",
+        "mother_name"
+      ],
+      "office": {
+        "en": "Registrar of Births and Deaths at your municipality, town panchayat or village panchayat. Many states also accept online registration on the CRS portal.",
+        "hi": "आपकी नगरपालिका, नगर पंचायत या ग्राम पंचायत में जन्म-मृत्यु रजिस्ट्रार। कई राज्यों में CRS पोर्टल पर ऑनलाइन पंजीकरण भी होता है।",
+        "ta": "உங்கள் நகராட்சி, பேரூராட்சி அல்லது கிராம ஊராட்சியில் உள்ள பிறப்பு-இறப்புப் பதிவாளர். பல மாநிலங்களில் CRS இணையதளத்திலும் பதிவு செய்யலாம்."
+      },
+      "fee": {
+        "en": "Free if registered within 21 days of birth. A small late fee after that.",
+        "hi": "जन्म के 21 दिन के अंदर पंजीकरण मुफ़्त है। उसके बाद थोड़ा विलंब शुल्क।",
+        "ta": "பிறந்த 21 நாட்களுக்குள் பதிவு செய்தால் இலவசம். அதற்குப் பிறகு சிறிய தாமதக் கட்டணம்."
+      },
+      "time": {
+        "en": "Register within 21 days of birth.",
+        "hi": "जन्म के 21 दिन के अंदर पंजीकरण करें।",
+        "ta": "பிறந்த 21 நாட்களுக்குள் பதிவு செய்யுங்கள்."
+      },
+      "documents": [
+        {
+          "en": "Hospital birth report or discharge slip (for a home birth: a letter from the ASHA worker, ANM or village head)",
+          "hi": "अस्पताल की जन्म रिपोर्ट या डिस्चार्ज पर्ची (घर पर जन्म हो तो: आशा कार्यकर्ता, ANM या ग्राम प्रधान का पत्र)",
+          "ta": "மருத்துவமனையின் பிறப்பு அறிக்கை அல்லது டிஸ்சார்ஜ் சீட்டு (வீட்டில் பிறந்தால்: கிராம சுகாதாரச் செவிலியர் அல்லது ஊராட்சித் தலைவர் கடிதம்)"
+        },
+        {
+          "en": "Aadhaar or ID proof of both parents",
+          "hi": "माता-पिता दोनों का आधार या पहचान पत्र",
+          "ta": "பெற்றோர் இருவரின் ஆதார் அல்லது அடையாளச் சான்று"
+        },
+        {
+          "en": "Address proof (ration card or electricity bill)",
+          "hi": "पते का प्रमाण (राशन कार्ड या बिजली बिल)",
+          "ta": "முகவரிச் சான்று (ரேஷன் கார்டு அல்லது மின் கட்டண ரசீது)"
+        },
+        {
+          "en": "Parents' marriage certificate, if available",
+          "hi": "माता-पिता का विवाह प्रमाण पत्र, अगर हो",
+          "ta": "பெற்றோரின் திருமணச் சான்றிதழ், இருந்தால்"
+        }
+      ],
+      "steps": [
+        {
+          "en": "Go to the registrar's office (or the CRS website) and ask for the birth registration form (Form 1).",
+          "hi": "रजिस्ट्रार कार्यालय (या CRS वेबसाइट) पर जाकर जन्म पंजीकरण फ़ॉर्म (फ़ॉर्म 1) माँगें।",
+          "ta": "பதிவாளர் அலுவலகத்துக்கு (அல்லது CRS இணையதளத்துக்கு) சென்று பிறப்புப் பதிவுப் படிவம் (படிவம் 1) கேளுங்கள்."
+        },
+        {
+          "en": "Fill it in, or hand over the draft from this app, and attach the documents.",
+          "hi": "फ़ॉर्म भरें, या इस ऐप का मसौदा दें, और दस्तावेज़ लगाएँ।",
+          "ta": "படிவத்தை நிரப்புங்கள், அல்லது இந்த ஆப்பின் வரைவைக் கொடுங்கள், ஆவணங்களை இணையுங்கள்."
+        },
+        {
+          "en": "Take the acknowledgement slip with the registration number.",
+          "hi": "पंजीकरण नंबर वाली पावती पर्ची ले लें।",
+          "ta": "பதிவு எண் உள்ள ஒப்புகைச் சீட்டை வாங்கிக் கொள்ளுங்கள்."
+        },
+        {
+          "en": "Collect the certificate, or download it from the CRS portal when it is ready.",
+          "hi": "प्रमाण पत्र लें, या तैयार होने पर CRS पोर्टल से डाउनलोड करें।",
+          "ta": "சான்றிதழைப் பெறுங்கள், அல்லது தயாரானதும் CRS இணையதளத்தில் பதிவிறக்குங்கள்."
+        }
+      ],
+      "nextStep": {
+        "en": "Visit the birth registrar with these documents.",
+        "hi": "ये दस्तावेज़ लेकर जन्म रजिस्ट्रार के पास जाएँ।",
+        "ta": "இந்த ஆவணங்களுடன் பிறப்புப் பதிவாளரிடம் செல்லுங்கள்."
+      },
+      "link": "https://crsorgi.gov.in",
+      "dateRules": {
+        "slot": "date_of_birth",
+        "rules": [
+          {
+            "maxDays": 21,
+            "text": {
+              "en": "The baby is within 21 days, so registration is free. Go this week.",
+              "hi": "बच्चा 21 दिन के अंदर है, इसलिए पंजीकरण मुफ़्त है। इसी हफ़्ते जाइए।",
+              "ta": "குழந்தை பிறந்து 21 நாட்களுக்குள் உள்ளது, அதனால் பதிவு இலவசம். இந்த வாரமே செல்லுங்கள்."
+            }
+          },
+          {
+            "maxDays": 30,
+            "text": {
+              "en": "It is past 21 days, so a small late fee applies. Go soon.",
+              "hi": "21 दिन बीत चुके हैं, इसलिए थोड़ा विलंब शुल्क लगेगा। जल्दी जाइए।",
+              "ta": "21 நாட்கள் கடந்துவிட்டன, சிறிய தாமதக் கட்டணம் உண்டு. விரைவில் செல்லுங்கள்."
+            }
+          },
+          {
+            "maxDays": 365,
+            "text": {
+              "en": "It is past 30 days, so you need written permission from the registration authority, plus a late fee. Ask the registrar which declaration to bring.",
+              "hi": "30 दिन से ज़्यादा हो गए हैं, इसलिए पंजीकरण अधिकारी की लिखित अनुमति और विलंब शुल्क लगेगा। कौन सी घोषणा लानी है, यह रजिस्ट्रार से पूछ लीजिए।",
+              "ta": "30 நாட்களைத் தாண்டிவிட்டது. பதிவு அதிகாரியின் எழுத்துப்பூர்வ அனுமதியும் தாமதக் கட்டணமும் தேவை. எந்த உறுதிமொழி கொண்டுவர வேண்டும் என்று பதிவாளரிடம் கேளுங்கள்."
+            }
+          },
+          {
+            "maxDays": 730,
+            "text": {
+              "en": "It is over one year, so you need an order from the District Magistrate, the SDM or an authorised executive magistrate, plus a fee.",
+              "hi": "एक साल से ज़्यादा हो गया है, इसलिए ज़िला मजिस्ट्रेट, एसडीएम या अधिकृत कार्यपालक मजिस्ट्रेट का आदेश और शुल्क लगेगा।",
+              "ta": "ஒரு வருடத்தைத் தாண்டிவிட்டது. மாவட்ட ஆட்சியர், கோட்டாட்சியர் அல்லது அதிகாரம் பெற்ற நிர்வாக நடுவரின் உத்தரவும் கட்டணமும் தேவை."
+            }
+          },
+          {
+            "maxDays": 100000,
+            "text": {
+              "en": "It is over two years. Since 1 October 2026 you need an order from a Judicial Magistrate of the first class. Free legal help is on 15100.",
+              "hi": "दो साल से ज़्यादा हो गए हैं। 1 अक्टूबर 2026 से प्रथम श्रेणी न्यायिक मजिस्ट्रेट का आदेश ज़रूरी है। मुफ़्त कानूनी मदद के लिए 15100 पर फ़ोन कीजिए।",
+              "ta": "இரண்டு வருடங்களைத் தாண்டிவிட்டது. 2026 அக்டோபர் 1 முதல் முதல் வகுப்பு நீதித்துறை நடுவரின் உத்தரவு தேவை. இலவச சட்ட உதவிக்கு 15100 அழையுங்கள்."
+            }
+          }
+        ]
+      },
+      "form": [
+        {
+          "label": {
+            "en": "Child's name (if decided)",
+            "hi": "बच्चे का नाम (अगर तय हो)",
+            "ta": "குழந்தையின் பெயர் (முடிவு செய்திருந்தால்)"
+          }
+        },
+        {
+          "slot": "date_of_birth"
+        },
+        {
+          "slot": "birth_place"
+        },
+        {
+          "slot": "mother_name"
+        },
+        {
+          "label": {
+            "en": "Father's name",
+            "hi": "पिता का नाम",
+            "ta": "தந்தையின் பெயர்"
+          }
+        },
+        {
+          "slot": "state"
+        },
+        {
+          "slot": "district"
+        },
+        {
+          "label": {
+            "en": "Full address",
+            "hi": "पूरा पता",
+            "ta": "முழு முகவரி"
+          }
+        }
+      ]
+    },
+    {
+      "id": "death_certificate",
+      "icon": "🕯️",
+      "name": {
+        "en": "Death certificate",
+        "hi": "मृत्यु प्रमाण पत्र",
+        "ta": "இறப்புச் சான்றிதழ்"
+      },
+      "keywords": [
+        "death certificate",
+        "death",
+        "died",
+        "passed away",
+        "मृत्यु",
+        "मौत",
+        "देहांत",
+        "गुज़र",
+        "गुजर",
+        "mrityu",
+        "maut",
+        "இறப்பு",
+        "இறந்த",
+        "இறந்துவிட்டார்",
+        "இறந்துட்டாங்க",
+        "செத்து",
+        "iranthu",
+        "irappu"
+      ],
+      "questions": [
+        "state",
+        "district",
+        "deceased_name",
+        "date_of_death",
+        "death_place"
+      ],
+      "office": {
+        "en": "Registrar of Births and Deaths at your municipality or panchayat. Many states also accept online registration on the CRS portal.",
+        "hi": "आपकी नगरपालिका या पंचायत में जन्म-मृत्यु रजिस्ट्रार। कई राज्यों में CRS पोर्टल पर ऑनलाइन पंजीकरण भी होता है।",
+        "ta": "உங்கள் நகராட்சி அல்லது ஊராட்சியில் உள்ள பிறப்பு-இறப்புப் பதிவாளர். பல மாநிலங்களில் CRS இணையதளத்திலும் பதிவு செய்யலாம்."
+      },
+      "fee": {
+        "en": "Free if registered within 21 days of death. A small late fee after that.",
+        "hi": "मृत्यु के 21 दिन के अंदर पंजीकरण मुफ़्त है। उसके बाद थोड़ा विलंब शुल्क।",
+        "ta": "இறந்த 21 நாட்களுக்குள் பதிவு செய்தால் இலவசம். அதற்குப் பிறகு சிறிய தாமதக் கட்டணம்."
+      },
+      "time": {
+        "en": "Register within 21 days of the death.",
+        "hi": "मृत्यु के 21 दिन के अंदर पंजीकरण करें।",
+        "ta": "இறந்த 21 நாட்களுக்குள் பதிவு செய்யுங்கள்."
+      },
+      "documents": [
+        {
+          "en": "Hospital death report, or a doctor's certificate of the cause of death",
+          "hi": "अस्पताल की मृत्यु रिपोर्ट, या डॉक्टर का मृत्यु कारण प्रमाण पत्र",
+          "ta": "மருத்துவமனையின் இறப்பு அறிக்கை, அல்லது மருத்துவரின் இறப்புக் காரணச் சான்றிதழ்"
+        },
+        {
+          "en": "Aadhaar or ID proof of the person who died",
+          "hi": "मृतक का आधार या पहचान पत्र",
+          "ta": "இறந்தவரின் ஆதார் அல்லது அடையாளச் சான்று"
+        },
+        {
+          "en": "ID proof of the family member applying",
+          "hi": "आवेदन करने वाले परिवार सदस्य का पहचान पत्र",
+          "ta": "விண்ணப்பிக்கும் குடும்ப உறுப்பினரின் அடையாளச் சான்று"
+        },
+        {
+          "en": "Address proof",
+          "hi": "पते का प्रमाण",
+          "ta": "முகவரிச் சான்று"
+        }
+      ],
+      "steps": [
+        {
+          "en": "Go to the registrar's office (or the CRS website) and ask for the death registration form (Form 2).",
+          "hi": "रजिस्ट्रार कार्यालय (या CRS वेबसाइट) पर मृत्यु पंजीकरण फ़ॉर्म (फ़ॉर्म 2) माँगें।",
+          "ta": "பதிவாளர் அலுவலகத்தில் (அல்லது CRS இணையதளத்தில்) இறப்புப் பதிவுப் படிவம் (படிவம் 2) கேளுங்கள்."
+        },
+        {
+          "en": "Fill it in, or hand over this app's draft, together with the documents.",
+          "hi": "फ़ॉर्म भरें, या इस ऐप का मसौदा दें, दस्तावेज़ों के साथ।",
+          "ta": "ஆவணங்களுடன் படிவத்தை நிரப்புங்கள், அல்லது இந்த ஆப்பின் வரைவைக் கொடுங்கள்."
+        },
+        {
+          "en": "Keep the acknowledgement slip safe.",
+          "hi": "पावती पर्ची संभाल कर रखें।",
+          "ta": "ஒப்புகைச் சீட்டைப் பத்திரமாக வைத்திருங்கள்."
+        },
+        {
+          "en": "Collect the certificate. You will need it for pension, insurance, bank and property work.",
+          "hi": "प्रमाण पत्र लें। पेंशन, बीमा, बैंक और ज़मीन के काम में इसकी ज़रूरत होगी।",
+          "ta": "சான்றிதழைப் பெறுங்கள். ஓய்வூதியம், காப்பீடு, வங்கி, சொத்து வேலைகளுக்கு இது தேவைப்படும்."
+        }
+      ],
+      "nextStep": {
+        "en": "Visit the death registrar with these documents.",
+        "hi": "ये दस्तावेज़ लेकर मृत्यु रजिस्ट्रार के पास जाएँ।",
+        "ta": "இந்த ஆவணங்களுடன் இறப்புப் பதிவாளரிடம் செல்லுங்கள்."
+      },
+      "link": "https://crsorgi.gov.in",
+      "dateRules": {
+        "slot": "date_of_death",
+        "rules": [
+          {
+            "maxDays": 21,
+            "text": {
+              "en": "It is within 21 days, so registration is free. Please go this week.",
+              "hi": "21 दिन के अंदर है, इसलिए पंजीकरण मुफ़्त है। कृपया इसी हफ़्ते जाइए।",
+              "ta": "21 நாட்களுக்குள் உள்ளது, அதனால் பதிவு இலவசம். இந்த வாரமே செல்லுங்கள்."
+            }
+          },
+          {
+            "maxDays": 30,
+            "text": {
+              "en": "It is past 21 days, so a small late fee applies. Go soon.",
+              "hi": "21 दिन बीत चुके हैं, इसलिए थोड़ा विलंब शुल्क लगेगा। जल्दी जाइए।",
+              "ta": "21 நாட்கள் கடந்துவிட்டன, சிறிய தாமதக் கட்டணம் உண்டு. விரைவில் செல்லுங்கள்."
+            }
+          },
+          {
+            "maxDays": 365,
+            "text": {
+              "en": "It is past 30 days, so you need written permission from the registration authority, plus a late fee. Ask the registrar which declaration to bring.",
+              "hi": "30 दिन से ज़्यादा हो गए हैं, इसलिए पंजीकरण अधिकारी की लिखित अनुमति और विलंब शुल्क लगेगा। कौन सी घोषणा लानी है, यह रजिस्ट्रार से पूछ लीजिए।",
+              "ta": "30 நாட்களைத் தாண்டிவிட்டது. பதிவு அதிகாரியின் எழுத்துப்பூர்வ அனுமதியும் தாமதக் கட்டணமும் தேவை. எந்த உறுதிமொழி கொண்டுவர வேண்டும் என்று பதிவாளரிடம் கேளுங்கள்."
+            }
+          },
+          {
+            "maxDays": 730,
+            "text": {
+              "en": "It is over one year, so you need an order from the District Magistrate, the SDM or an authorised executive magistrate, plus a fee.",
+              "hi": "एक साल से ज़्यादा हो गया है, इसलिए ज़िला मजिस्ट्रेट, एसडीएम या अधिकृत कार्यपालक मजिस्ट्रेट का आदेश और शुल्क लगेगा।",
+              "ta": "ஒரு வருடத்தைத் தாண்டிவிட்டது. மாவட்ட ஆட்சியர், கோட்டாட்சியர் அல்லது அதிகாரம் பெற்ற நிர்வாக நடுவரின் உத்தரவும் கட்டணமும் தேவை."
+            }
+          },
+          {
+            "maxDays": 100000,
+            "text": {
+              "en": "It is over two years. Since 1 October 2026 you need an order from a Judicial Magistrate of the first class. Free legal help is on 15100.",
+              "hi": "दो साल से ज़्यादा हो गए हैं। 1 अक्टूबर 2026 से प्रथम श्रेणी न्यायिक मजिस्ट्रेट का आदेश ज़रूरी है। मुफ़्त कानूनी मदद के लिए 15100 पर फ़ोन कीजिए।",
+              "ta": "இரண்டு வருடங்களைத் தாண்டிவிட்டது. 2026 அக்டோபர் 1 முதல் முதல் வகுப்பு நீதித்துறை நடுவரின் உத்தரவு தேவை. இலவச சட்ட உதவிக்கு 15100 அழையுங்கள்."
+            }
+          }
+        ]
+      },
+      "form": [
+        {
+          "slot": "deceased_name"
+        },
+        {
+          "slot": "date_of_death"
+        },
+        {
+          "slot": "death_place"
+        },
+        {
+          "label": {
+            "en": "Name of the family member applying",
+            "hi": "आवेदन करने वाले परिवार सदस्य का नाम",
+            "ta": "விண்ணப்பிக்கும் குடும்ப உறுப்பினர் பெயர்"
+          }
+        },
+        {
+          "label": {
+            "en": "Relationship to the deceased",
+            "hi": "मृतक से संबंध",
+            "ta": "இறந்தவருடன் உறவு"
+          }
+        },
+        {
+          "slot": "state"
+        },
+        {
+          "slot": "district"
+        },
+        {
+          "label": {
+            "en": "Full address",
+            "hi": "पूरा पता",
+            "ta": "முழு முகவரி"
+          }
+        }
+      ]
+    },
+    {
+      "id": "income_certificate",
+      "icon": "📄",
+      "name": {
+        "en": "Income certificate",
+        "hi": "आय प्रमाण पत्र",
+        "ta": "வருமானச் சான்றிதழ்"
+      },
+      "keywords": [
+        "income certificate",
+        "income",
+        "salary proof",
+        "aay",
+        "aamdani",
+        "आय",
+        "आमदनी",
+        "इनकम",
+        "வருமான",
+        "வருமானம்",
+        "வருமானச்",
+        "varumana"
+      ],
+      "questions": [
+        "state",
+        "district",
+        "applicant_name",
+        "purpose"
+      ],
+      "office": {
+        "en": "Taluk or tehsil office (revenue department). Apply online on your state's e-District portal, or at a CSC / e-Sevai centre.",
+        "hi": "तहसील कार्यालय (राजस्व विभाग)। अपने राज्य के ई-डिस्ट्रिक्ट पोर्टल पर या CSC केंद्र पर ऑनलाइन आवेदन करें।",
+        "ta": "வட்டாட்சியர் (தாலுகா) அலுவலகம், வருவாய்த் துறை. உங்கள் மாநில இ-மாவட்ட இணையதளத்தில் அல்லது இ-சேவை மையத்தில் ஆன்லைனில் விண்ணப்பிக்கலாம்."
+      },
+      "fee": {
+        "en": "A small fee, usually under ₹100 at a CSC (varies by state).",
+        "hi": "थोड़ा शुल्क, CSC पर आमतौर पर ₹100 से कम (राज्य के अनुसार अलग)।",
+        "ta": "சிறிய கட்டணம், இ-சேவை மையத்தில் பொதுவாக ₹100க்குள் (மாநிலத்துக்கு மாநிலம் மாறும்)."
+      },
+      "time": {
+        "en": "Usually 1 to 3 weeks.",
+        "hi": "आमतौर पर 1 से 3 हफ़्ते।",
+        "ta": "பொதுவாக 1 முதல் 3 வாரங்கள்."
+      },
+      "documents": [
+        {
+          "en": "Aadhaar card",
+          "hi": "आधार कार्ड",
+          "ta": "ஆதார் அட்டை"
+        },
+        {
+          "en": "Ration card",
+          "hi": "राशन कार्ड",
+          "ta": "ரேஷன் கார்டு"
+        },
+        {
+          "en": "Proof of income: a salary slip, or a self-declaration for farmers and daily-wage workers",
+          "hi": "आय का प्रमाण: वेतन पर्ची, या किसान और दिहाड़ी मज़दूर के लिए स्व-घोषणा पत्र",
+          "ta": "வருமானச் சான்று: சம்பளச் சீட்டு, அல்லது விவசாயி / தினக்கூலிக்கு சுய உறுதிமொழி"
+        },
+        {
+          "en": "Address proof",
+          "hi": "पते का प्रमाण",
+          "ta": "முகவரிச் சான்று"
+        },
+        {
+          "en": "Passport-size photo",
+          "hi": "पासपोर्ट साइज़ फ़ोटो",
+          "ta": "பாஸ்போர்ட் அளவு புகைப்படம்"
+        }
+      ],
+      "steps": [
+        {
+          "en": "Go to a CSC / e-Sevai centre, or open your state's e-District portal.",
+          "hi": "CSC केंद्र पर जाएँ या अपने राज्य का ई-डिस्ट्रिक्ट पोर्टल खोलें।",
+          "ta": "இ-சேவை மையத்துக்குச் செல்லுங்கள், அல்லது உங்கள் மாநில இ-மாவட்ட இணையதளத்தைத் திறங்கள்."
+        },
+        {
+          "en": "Choose 'Income certificate' and give the details from this app's draft.",
+          "hi": "'आय प्रमाण पत्र' चुनें और इस ऐप के मसौदे से जानकारी दें।",
+          "ta": "'வருமானச் சான்றிதழ்' தேர்ந்தெடுத்து, இந்த ஆப்பின் வரைவில் உள்ள விவரங்களைக் கொடுங்கள்."
+        },
+        {
+          "en": "Hand over or upload the documents and pay the fee.",
+          "hi": "दस्तावेज़ दें या अपलोड करें और शुल्क भरें।",
+          "ta": "ஆவணங்களைக் கொடுங்கள் அல்லது பதிவேற்றுங்கள், கட்டணம் செலுத்துங்கள்."
+        },
+        {
+          "en": "The village officer may verify your details. Then download the certificate with your application number.",
+          "hi": "पटवारी / ग्राम अधिकारी जाँच कर सकते हैं। फिर आवेदन नंबर से प्रमाण पत्र डाउनलोड करें।",
+          "ta": "கிராம நிர்வாக அலுவலர் (VAO) சரிபார்க்கலாம். பிறகு விண்ணப்ப எண் மூலம் சான்றிதழைப் பதிவிறக்குங்கள்."
+        }
+      ],
+      "nextStep": {
+        "en": "Visit a CSC / e-Sevai centre with these documents.",
+        "hi": "ये दस्तावेज़ लेकर CSC केंद्र जाएँ।",
+        "ta": "இந்த ஆவணங்களுடன் இ-சேவை மையத்துக்குச் செல்லுங்கள்."
+      },
+      "link": "https://services.india.gov.in",
+      "form": [
+        {
+          "slot": "applicant_name"
+        },
+        {
+          "label": {
+            "en": "Father's / husband's name",
+            "hi": "पिता / पति का नाम",
+            "ta": "தந்தை / கணவர் பெயர்"
+          }
+        },
+        {
+          "slot": "purpose"
+        },
+        {
+          "label": {
+            "en": "Annual family income (₹)",
+            "hi": "परिवार की सालाना आय (₹)",
+            "ta": "குடும்ப ஆண்டு வருமானம் (₹)"
+          }
+        },
+        {
+          "label": {
+            "en": "Occupation",
+            "hi": "व्यवसाय",
+            "ta": "தொழில்"
+          }
+        },
+        {
+          "slot": "state"
+        },
+        {
+          "slot": "district"
+        },
+        {
+          "label": {
+            "en": "Full address",
+            "hi": "पूरा पता",
+            "ta": "முழு முகவரி"
+          }
+        }
+      ]
+    },
+    {
+      "id": "caste_certificate",
+      "icon": "🪪",
+      "name": {
+        "en": "Caste / community certificate",
+        "hi": "जाति प्रमाण पत्र",
+        "ta": "சாதிச் சான்றிதழ்"
+      },
+      "keywords": [
+        "caste certificate",
+        "caste",
+        "community certificate",
+        "jati",
+        "jaati",
+        "जाति",
+        "कास्ट",
+        "சாதி",
+        "சாதிச்",
+        "சமூகச் சான்றிதழ்",
+        "jaathi"
+      ],
+      "questions": [
+        "state",
+        "district",
+        "applicant_name",
+        "parent_certificate"
+      ],
+      "office": {
+        "en": "Taluk or tehsil office (revenue department). Apply online on your state's e-District portal, or at a CSC / e-Sevai centre.",
+        "hi": "तहसील कार्यालय (राजस्व विभाग)। अपने राज्य के ई-डिस्ट्रिक्ट पोर्टल पर या CSC केंद्र पर आवेदन करें।",
+        "ta": "வட்டாட்சியர் (தாலுகா) அலுவலகம், வருவாய்த் துறை. உங்கள் மாநில இ-மாவட்ட இணையதளத்தில் அல்லது இ-சேவை மையத்தில் விண்ணப்பிக்கலாம்."
+      },
+      "fee": {
+        "en": "A small fee, usually under ₹100 at a CSC (varies by state).",
+        "hi": "थोड़ा शुल्क, CSC पर आमतौर पर ₹100 से कम (राज्य के अनुसार अलग)।",
+        "ta": "சிறிய கட்டணம், இ-சேவை மையத்தில் பொதுவாக ₹100க்குள் (மாநிலத்துக்கு மாநிலம் மாறும்)."
+      },
+      "time": {
+        "en": "Usually 2 to 4 weeks.",
+        "hi": "आमतौर पर 2 से 4 हफ़्ते।",
+        "ta": "பொதுவாக 2 முதல் 4 வாரங்கள்."
+      },
+      "documents": [
+        {
+          "en": "Aadhaar card",
+          "hi": "आधार कार्ड",
+          "ta": "ஆதார் அட்டை"
+        },
+        {
+          "en": "Father's or mother's caste certificate, if any",
+          "hi": "पिता या माँ का जाति प्रमाण पत्र, अगर हो",
+          "ta": "தந்தை அல்லது தாயின் சாதிச் சான்றிதழ், இருந்தால்"
+        },
+        {
+          "en": "School transfer certificate or birth certificate that shows the caste",
+          "hi": "जाति दिखाने वाला स्कूल छोड़ने का प्रमाण पत्र (TC) या जन्म प्रमाण पत्र",
+          "ta": "சாதி குறிப்பிடப்பட்ட பள்ளி மாற்றுச் சான்றிதழ் (TC) அல்லது பிறப்புச் சான்றிதழ்"
+        },
+        {
+          "en": "Ration card or address proof",
+          "hi": "राशन कार्ड या पते का प्रमाण",
+          "ta": "ரேஷன் கார்டு அல்லது முகவரிச் சான்று"
+        },
+        {
+          "en": "Passport-size photo",
+          "hi": "पासपोर्ट साइज़ फ़ोटो",
+          "ta": "பாஸ்போர்ட் அளவு புகைப்படம்"
+        }
+      ],
+      "steps": [
+        {
+          "en": "Go to a CSC / e-Sevai centre, or open your state's e-District portal.",
+          "hi": "CSC केंद्र पर जाएँ या अपने राज्य का ई-डिस्ट्रिक्ट पोर्टल खोलें।",
+          "ta": "இ-சேவை மையத்துக்குச் செல்லுங்கள், அல்லது உங்கள் மாநில இ-மாவட்ட இணையதளத்தைத் திறங்கள்."
+        },
+        {
+          "en": "Choose 'Caste / community certificate' and give the details from this app's draft.",
+          "hi": "'जाति प्रमाण पत्र' चुनें और इस ऐप के मसौदे से जानकारी दें।",
+          "ta": "'சாதிச் சான்றிதழ்' தேர்ந்தெடுத்து, இந்த ஆப்பின் வரைவில் உள்ள விவரங்களைக் கொடுங்கள்."
+        },
+        {
+          "en": "Hand over or upload the documents and pay the fee.",
+          "hi": "दस्तावेज़ दें या अपलोड करें और शुल्क भरें।",
+          "ta": "ஆவணங்களைக் கொடுங்கள் அல்லது பதிவேற்றுங்கள், கட்டணம் செலுத்துங்கள்."
+        },
+        {
+          "en": "After verification by the revenue officer, download the certificate with your application number.",
+          "hi": "राजस्व अधिकारी की जाँच के बाद आवेदन नंबर से प्रमाण पत्र डाउनलोड करें।",
+          "ta": "வருவாய் அலுவலர் சரிபார்த்த பிறகு, விண்ணப்ப எண் மூலம் சான்றிதழைப் பதிவிறக்குங்கள்."
+        }
+      ],
+      "nextStep": {
+        "en": "Visit a CSC / e-Sevai centre with these documents.",
+        "hi": "ये दस्तावेज़ लेकर CSC केंद्र जाएँ।",
+        "ta": "இந்த ஆவணங்களுடன் இ-சேவை மையத்துக்குச் செல்லுங்கள்."
+      },
+      "link": "https://services.india.gov.in",
+      "tips": [
+        {
+          "when": {
+            "slot": "parent_certificate",
+            "equals": "no"
+          },
+          "text": {
+            "en": "Without a parent's certificate, the officer may do a local enquiry. Carry any old school or land records that mention the caste.",
+            "hi": "माता-पिता का प्रमाण पत्र न हो तो अधिकारी स्थानीय जाँच कर सकते हैं। जाति लिखे हुए पुराने स्कूल या ज़मीन के कागज़ साथ ले जाएँ।",
+            "ta": "பெற்றோரின் சான்றிதழ் இல்லையென்றால், அலுவலர் உள்ளூர் விசாரணை செய்யலாம். சாதி குறிப்பிடப்பட்ட பழைய பள்ளி அல்லது நில ஆவணங்களை எடுத்துச் செல்லுங்கள்."
+          }
+        }
+      ],
+      "form": [
+        {
+          "slot": "applicant_name"
+        },
+        {
+          "label": {
+            "en": "Father's name",
+            "hi": "पिता का नाम",
+            "ta": "தந்தையின் பெயர்"
+          }
+        },
+        {
+          "label": {
+            "en": "Caste / community",
+            "hi": "जाति",
+            "ta": "சாதி / சமூகம்"
+          }
+        },
+        {
+          "slot": "parent_certificate"
+        },
+        {
+          "slot": "state"
+        },
+        {
+          "slot": "district"
+        },
+        {
+          "label": {
+            "en": "Full address",
+            "hi": "पूरा पता",
+            "ta": "முழு முகவரி"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ration_card",
+      "icon": "🍚",
+      "name": {
+        "en": "New ration card",
+        "hi": "नया राशन कार्ड",
+        "ta": "புதிய ரேஷன் கார்டு"
+      },
+      "keywords": [
+        "ration card",
+        "ration",
+        "pds",
+        "food card",
+        "राशन",
+        "राशन कार्ड",
+        "ரேஷன்",
+        "ரேசன்",
+        "குடும்ப அட்டை",
+        "ஸ்மார்ட் கார்டு",
+        "அரிசி கார்டு"
+      ],
+      "questions": [
+        "state",
+        "district",
+        "applicant_name",
+        "family_members"
+      ],
+      "office": {
+        "en": "Food and Civil Supplies department: your state's ration card (PDS) portal, the taluk supply office, or a CSC / e-Sevai centre.",
+        "hi": "खाद्य एवं नागरिक आपूर्ति विभाग: राज्य का राशन कार्ड (PDS) पोर्टल, तहसील आपूर्ति कार्यालय, या CSC केंद्र।",
+        "ta": "உணவு மற்றும் நுகர்வோர் பாதுகாப்புத் துறை: மாநில ரேஷன் கார்டு (PDS) இணையதளம், வட்ட வழங்கல் அலுவலகம் அல்லது இ-சேவை மையம்."
+      },
+      "fee": {
+        "en": "Free or a very small fee (varies by state).",
+        "hi": "मुफ़्त या बहुत कम शुल्क (राज्य के अनुसार)।",
+        "ta": "இலவசம் அல்லது மிகச் சிறிய கட்டணம் (மாநிலத்துக்கு ஏற்ப)."
+      },
+      "time": {
+        "en": "Usually 2 to 6 weeks, after a home verification.",
+        "hi": "आमतौर पर 2 से 6 हफ़्ते, घर की जाँच के बाद।",
+        "ta": "பொதுவாக 2 முதல் 6 வாரங்கள், வீட்டுச் சரிபார்ப்புக்குப் பிறகு."
+      },
+      "documents": [
+        {
+          "en": "Aadhaar of every family member",
+          "hi": "परिवार के हर सदस्य का आधार",
+          "ta": "குடும்ப உறுப்பினர் அனைவரின் ஆதார்"
+        },
+        {
+          "en": "Address proof (electricity bill, rent agreement or house tax receipt)",
+          "hi": "पते का प्रमाण (बिजली बिल, किराया अनुबंध या गृह कर रसीद)",
+          "ta": "முகவரிச் சான்று (மின் கட்டண ரசீது, வாடகை ஒப்பந்தம் அல்லது வீட்டு வரி ரசீது)"
+        },
+        {
+          "en": "Passport-size photo of the head of family (often the eldest woman)",
+          "hi": "परिवार के मुखिया (अक्सर सबसे बड़ी महिला) की पासपोर्ट साइज़ फ़ोटो",
+          "ta": "குடும்பத் தலைவரின் (பெரும்பாலும் மூத்த பெண்) பாஸ்போர்ட் அளவு புகைப்படம்"
+        },
+        {
+          "en": "Income certificate, if applying for a priority card",
+          "hi": "प्राथमिकता कार्ड के लिए आय प्रमाण पत्र",
+          "ta": "முன்னுரிமை கார்டுக்கு வருமானச் சான்றிதழ்"
+        },
+        {
+          "en": "Bank passbook",
+          "hi": "बैंक पासबुक",
+          "ta": "வங்கிப் பாஸ்புக்"
+        },
+        {
+          "en": "Surrender certificate, if you had a ration card in another place",
+          "hi": "अगर पहले कहीं और राशन कार्ड था तो उसका सरेंडर प्रमाण पत्र",
+          "ta": "வேறு இடத்தில் ரேஷன் கார்டு இருந்திருந்தால் அதன் ஒப்படைப்புச் சான்றிதழ்"
+        }
+      ],
+      "steps": [
+        {
+          "en": "Apply on your state's ration card portal or at a CSC / e-Sevai centre.",
+          "hi": "राज्य के राशन कार्ड पोर्टल पर या CSC केंद्र पर आवेदन करें।",
+          "ta": "மாநில ரேஷன் கார்டு இணையதளத்தில் அல்லது இ-சேவை மையத்தில் விண்ணப்பியுங்கள்."
+        },
+        {
+          "en": "Add every family member with their Aadhaar.",
+          "hi": "परिवार के हर सदस्य को उनके आधार के साथ जोड़ें।",
+          "ta": "குடும்ப உறுப்பினர் அனைவரையும் அவர்களின் ஆதாருடன் சேர்க்கவும்."
+        },
+        {
+          "en": "An inspector may visit your home to verify.",
+          "hi": "जाँच के लिए निरीक्षक घर आ सकते हैं।",
+          "ta": "சரிபார்க்க ஆய்வாளர் வீட்டுக்கு வரலாம்."
+        },
+        {
+          "en": "Track it with your application number, then collect the card or download the e-ration card.",
+          "hi": "आवेदन नंबर से स्थिति देखें, फिर कार्ड लें या ई-राशन कार्ड डाउनलोड करें।",
+          "ta": "விண்ணப்ப எண் மூலம் நிலையைப் பாருங்கள், பிறகு கார்டைப் பெறுங்கள் அல்லது இ-ரேஷன் கார்டைப் பதிவிறக்குங்கள்."
+        }
+      ],
+      "nextStep": {
+        "en": "Apply at a CSC / e-Sevai centre with everyone's Aadhaar.",
+        "hi": "सबका आधार लेकर CSC केंद्र पर आवेदन करें।",
+        "ta": "அனைவரின் ஆதாருடன் இ-சேவை மையத்தில் விண்ணப்பியுங்கள்."
+      },
+      "link": "https://nfsa.gov.in",
+      "form": [
+        {
+          "slot": "applicant_name",
+          "label": {
+            "en": "Head of family",
+            "hi": "परिवार का मुखिया",
+            "ta": "குடும்பத் தலைவர்"
+          }
+        },
+        {
+          "slot": "family_members"
+        },
+        {
+          "label": {
+            "en": "Names of all members",
+            "hi": "सभी सदस्यों के नाम",
+            "ta": "அனைத்து உறுப்பினர்களின் பெயர்கள்"
+          }
+        },
+        {
+          "label": {
+            "en": "Aadhaar numbers of members",
+            "hi": "सदस्यों के आधार नंबर",
+            "ta": "உறுப்பினர்களின் ஆதார் எண்கள்"
+          },
+          "sensitive": true
+        },
+        {
+          "slot": "state"
+        },
+        {
+          "slot": "district"
+        },
+        {
+          "label": {
+            "en": "Full address",
+            "hi": "पूरा पता",
+            "ta": "முழு முகவரி"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pm_kisan",
+      "icon": "🌾",
+      "name": {
+        "en": "PM-KISAN (₹6,000 a year for farmers)",
+        "hi": "पीएम-किसान (किसानों को साल में ₹6,000)",
+        "ta": "பிஎம்-கிசான் (விவசாயிகளுக்கு ஆண்டுக்கு ₹6,000)"
+      },
+      "keywords": [
+        "pm kisan",
+        "kisan",
+        "farmer",
+        "farming",
+        "6000",
+        "2000",
+        "instalment",
+        "installment",
+        "kisaan",
+        "kist",
+        "किसान",
+        "खेती",
+        "किस्त",
+        "छह हज़ार",
+        "दो हज़ार",
+        "விவசாயி",
+        "விவசாய",
+        "விவசாயம்",
+        "கிசான்",
+        "தவணை",
+        "ஆறாயிரம்",
+        "இரண்டாயிரம்"
+      ],
+      "questions": [
+        "state",
+        "district",
+        "kisan_need",
+        "own_land"
+      ],
+      "office": {
+        "en": "Online on the PM-KISAN portal (pmkisan.gov.in) or app, at a CSC, or through the agriculture office / patwari.",
+        "hi": "PM-KISAN पोर्टल (pmkisan.gov.in) या ऐप पर ऑनलाइन, CSC पर, या कृषि कार्यालय / पटवारी के ज़रिए।",
+        "ta": "PM-KISAN இணையதளம் (pmkisan.gov.in) அல்லது ஆப்பில் ஆன்லைனில், இ-சேவை மையத்தில், அல்லது வேளாண்மை அலுவலகம் / VAO மூலம்."
+      },
+      "fee": {
+        "en": "Free. A CSC may charge a small service fee.",
+        "hi": "मुफ़्त। CSC थोड़ा सेवा शुल्क ले सकता है।",
+        "ta": "இலவசம். இ-சேவை மையம் சிறிய சேவைக் கட்டணம் வாங்கலாம்."
+      },
+      "time": {
+        "en": "₹2,000 is paid three times a year, after your details are verified.",
+        "hi": "जाँच के बाद साल में तीन बार ₹2,000 मिलते हैं।",
+        "ta": "சரிபார்ப்புக்குப் பிறகு ஆண்டுக்கு மூன்று முறை ₹2,000 கிடைக்கும்."
+      },
+      "documents": [
+        {
+          "en": "Aadhaar card",
+          "hi": "आधार कार्ड",
+          "ta": "ஆதார் அட்டை"
+        },
+        {
+          "en": "Land record in your name (khatauni / 7-12 extract / patta)",
+          "hi": "आपके नाम पर ज़मीन का रिकॉर्ड (खतौनी / 7-12 / पट्टा)",
+          "ta": "உங்கள் பெயரில் உள்ள நிலப் பதிவு (பட்டா / சிட்டா)"
+        },
+        {
+          "en": "Passbook of a bank account linked to Aadhaar",
+          "hi": "आधार से जुड़े बैंक खाते की पासबुक",
+          "ta": "ஆதாருடன் இணைக்கப்பட்ட வங்கிக் கணக்கின் பாஸ்புக்"
+        },
+        {
+          "en": "Mobile phone with the number linked to Aadhaar (for eKYC)",
+          "hi": "आधार से जुड़े नंबर वाला मोबाइल (eKYC के लिए)",
+          "ta": "ஆதாருடன் இணைக்கப்பட்ட எண் உள்ள மொபைல் (eKYC-க்கு)"
+        }
+      ],
+      "steps": [
+        {
+          "en": "Open pmkisan.gov.in or go to a CSC. For a new farmer, choose 'New Farmer Registration'.",
+          "hi": "pmkisan.gov.in खोलें या CSC जाएँ। नए किसान के लिए 'New Farmer Registration' चुनें।",
+          "ta": "pmkisan.gov.in திறங்கள் அல்லது இ-சேவை மையம் செல்லுங்கள். புதிய விவசாயி என்றால் 'New Farmer Registration' தேர்ந்தெடுங்கள்."
+        },
+        {
+          "en": "Complete eKYC: with the code sent to your Aadhaar mobile (type it yourself), face authentication on the app, or fingerprint at a CSC.",
+          "hi": "eKYC पूरा करें: आधार वाले मोबाइल पर आए कोड से (खुद डालें), ऐप पर चेहरे से, या CSC पर अँगूठे से।",
+          "ta": "eKYC முடியுங்கள்: ஆதார் மொபைலுக்கு வரும் குறியீடு (நீங்களே உள்ளிடுங்கள்), ஆப்பில் முகம், அல்லது இ-சேவை மையத்தில் கைரேகை மூலம்."
+        },
+        {
+          "en": "Make sure your land record is verified ('land seeding') and your bank account is linked to Aadhaar.",
+          "hi": "पक्का करें कि ज़मीन का रिकॉर्ड सत्यापित है ('लैंड सीडिंग') और बैंक खाता आधार से जुड़ा है।",
+          "ta": "நிலப் பதிவு சரிபார்க்கப்பட்டதா ('land seeding') என்றும், வங்கிக் கணக்கு ஆதாருடன் இணைக்கப்பட்டதா என்றும் உறுதி செய்யுங்கள்."
+        },
+        {
+          "en": "Before every instalment, check 'Know Your Status' with your registration number.",
+          "hi": "हर किस्त से पहले रजिस्ट्रेशन नंबर से 'Know Your Status' देखें।",
+          "ta": "ஒவ்வொரு தவணைக்கும் முன், பதிவு எண் மூலம் 'Know Your Status' பாருங்கள்."
+        }
+      ],
+      "nextStep": {
+        "en": "Go to a CSC with your Aadhaar, land record and bank passbook.",
+        "hi": "आधार, ज़मीन का रिकॉर्ड और बैंक पासबुक लेकर CSC जाएँ।",
+        "ta": "ஆதார், நிலப் பதிவு, வங்கிப் பாஸ்புக்குடன் இ-சேவை மையம் செல்லுங்கள்."
+      },
+      "link": "https://pmkisan.gov.in",
+      "tips": [
+        {
+          "when": {
+            "slot": "kisan_need",
+            "equals": "stopped"
+          },
+          "text": {
+            "en": "The money usually stops for one of four reasons: eKYC not done, land record not verified, bank account not linked to Aadhaar, or a name mismatch between Aadhaar and the bank. 'Know Your Status' shows which one; fix it at a CSC or your bank.",
+            "hi": "पैसा आमतौर पर चार में से किसी एक कारण से रुकता है: eKYC नहीं हुआ, ज़मीन का रिकॉर्ड सत्यापित नहीं हुआ, बैंक खाता आधार से नहीं जुड़ा, या आधार और बैंक में नाम अलग है। 'Know Your Status' में कारण दिखेगा; CSC या अपने बैंक में ठीक करवाएँ।",
+            "ta": "பணம் பொதுவாக நான்கு காரணங்களில் ஒன்றால் நிற்கும்: eKYC செய்யவில்லை, நிலப் பதிவு சரிபார்க்கப்படவில்லை, வங்கிக் கணக்கு ஆதாருடன் இணைக்கப்படவில்லை, அல்லது ஆதாரிலும் வங்கியிலும் பெயர் வேறுபாடு. 'Know Your Status'-ல் காரணம் தெரியும்; இ-சேவை மையத்தில் அல்லது உங்கள் வங்கியில் சரி செய்யுங்கள்."
+          }
+        },
+        {
+          "when": {
+            "slot": "own_land",
+            "equals": "no"
+          },
+          "text": {
+            "en": "PM-KISAN needs cultivable land in the farmer's name. If the land is still in a parent's name, get the land record transferred (mutation) first.",
+            "hi": "PM-KISAN के लिए खेती की ज़मीन किसान के नाम पर होनी चाहिए। अगर ज़मीन अभी माता-पिता के नाम पर है, तो पहले नामांतरण (दाखिल-खारिज) करवाएँ।",
+            "ta": "PM-KISAN-க்கு விவசாய நிலம் விவசாயியின் பெயரில் இருக்க வேண்டும். நிலம் இன்னும் பெற்றோர் பெயரில் இருந்தால், முதலில் பட்டா பெயர் மாற்றம் செய்யுங்கள்."
+          }
+        }
+      ],
+      "form": [
+        {
+          "label": {
+            "en": "Farmer's name (as in Aadhaar)",
+            "hi": "किसान का नाम (आधार के अनुसार)",
+            "ta": "விவசாயியின் பெயர் (ஆதாரில் உள்ளபடி)"
+          }
+        },
+        {
+          "slot": "kisan_need"
+        },
+        {
+          "slot": "own_land"
+        },
+        {
+          "label": {
+            "en": "Land survey / khasra number",
+            "hi": "खसरा / सर्वे नंबर",
+            "ta": "நில சர்வே எண்"
+          }
+        },
+        {
+          "label": {
+            "en": "Bank account number and IFSC",
+            "hi": "बैंक खाता नंबर और IFSC",
+            "ta": "வங்கிக் கணக்கு எண் மற்றும் IFSC"
+          },
+          "sensitive": true
+        },
+        {
+          "slot": "state"
+        },
+        {
+          "slot": "district"
+        },
+        {
+          "label": {
+            "en": "Village",
+            "hi": "गाँव",
+            "ta": "கிராமம்"
+          }
+        }
+      ]
+    },
+    {
+      "id": "old_age_pension",
+      "icon": "👵",
+      "name": {
+        "en": "Old-age pension",
+        "hi": "वृद्धावस्था पेंशन",
+        "ta": "முதியோர் ஓய்வூதியம்"
+      },
+      "keywords": [
+        "pension",
+        "old age",
+        "elderly",
+        "senior citizen",
+        "budhapa",
+        "पेंशन",
+        "बुढ़ापा",
+        "वृद्धावस्था",
+        "बुज़ुर्ग",
+        "बुजुर्ग",
+        "ஓய்வூதியம்",
+        "முதியோர்",
+        "பென்ஷன்",
+        "வயதான",
+        "oyvoodhiyam"
+      ],
+      "questions": [
+        "state",
+        "district",
+        "applicant_name",
+        "age",
+        "bpl"
+      ],
+      "office": {
+        "en": "Social welfare office, block or taluk office, gram panchayat or municipality, or a CSC / your state's social security pension portal.",
+        "hi": "समाज कल्याण कार्यालय, ब्लॉक या तहसील कार्यालय, ग्राम पंचायत या नगरपालिका, या CSC / राज्य का सामाजिक सुरक्षा पेंशन पोर्टल।",
+        "ta": "சமூக நலத் துறை, வட்டாட்சியர் அலுவலகம் (சமூகப் பாதுகாப்புத் திட்டம்), ஊராட்சி அல்லது நகராட்சி, அல்லது இ-சேவை மையம்."
+      },
+      "fee": {
+        "en": "Free.",
+        "hi": "मुफ़्त।",
+        "ta": "இலவசம்."
+      },
+      "time": {
+        "en": "Approval usually takes 1 to 3 months. Then the pension comes to the bank every month.",
+        "hi": "मंज़ूरी में आमतौर पर 1 से 3 महीने लगते हैं। फिर हर महीने बैंक में पेंशन आती है।",
+        "ta": "ஒப்புதலுக்கு பொதுவாக 1 முதல் 3 மாதங்கள் ஆகும். பிறகு ஒவ்வொரு மாதமும் வங்கிக்கு ஓய்வூதியம் வரும்."
+      },
+      "documents": [
+        {
+          "en": "Age proof (Aadhaar, birth certificate or school certificate)",
+          "hi": "उम्र का प्रमाण (आधार, जन्म प्रमाण पत्र या स्कूल प्रमाण पत्र)",
+          "ta": "வயதுச் சான்று (ஆதார், பிறப்புச் சான்றிதழ் அல்லது பள்ளிச் சான்றிதழ்)"
+        },
+        {
+          "en": "BPL / priority ration card",
+          "hi": "BPL / प्राथमिकता राशन कार्ड",
+          "ta": "BPL / முன்னுரிமை ரேஷன் கார்டு"
+        },
+        {
+          "en": "Aadhaar card",
+          "hi": "आधार कार्ड",
+          "ta": "ஆதார் அட்டை"
+        },
+        {
+          "en": "Bank or post office passbook",
+          "hi": "बैंक या डाकघर पासबुक",
+          "ta": "வங்கி அல்லது அஞ்சலகப் பாஸ்புக்"
+        },
+        {
+          "en": "Passport-size photo",
+          "hi": "पासपोर्ट साइज़ फ़ोटो",
+          "ta": "பாஸ்போர்ட் அளவு புகைப்படம்"
+        },
+        {
+          "en": "Income certificate, if your state asks for it",
+          "hi": "आय प्रमाण पत्र, अगर राज्य माँगे",
+          "ta": "மாநிலம் கேட்டால் வருமானச் சான்றிதழ்"
+        }
+      ],
+      "steps": [
+        {
+          "en": "Get the old-age pension form at the panchayat, block or taluk office, or apply at a CSC.",
+          "hi": "पंचायत, ब्लॉक या तहसील कार्यालय से वृद्धावस्था पेंशन फ़ॉर्म लें, या CSC पर आवेदन करें।",
+          "ta": "ஊராட்சி அல்லது வட்டாட்சியர் அலுவலகத்தில் முதியோர் ஓய்வூதியப் படிவம் பெறுங்கள், அல்லது இ-சேவை மையத்தில் விண்ணப்பியுங்கள்."
+        },
+        {
+          "en": "Attach the documents and submit. Take the acknowledgement.",
+          "hi": "दस्तावेज़ लगाकर जमा करें। पावती लें।",
+          "ta": "ஆவணங்களை இணைத்துச் சமர்ப்பியுங்கள். ஒப்புகைச் சீட்டு வாங்குங்கள்."
+        },
+        {
+          "en": "An officer may visit to verify.",
+          "hi": "जाँच के लिए अधिकारी आ सकते हैं।",
+          "ta": "சரிபார்க்க அலுவலர் வரலாம்."
+        },
+        {
+          "en": "After approval, the pension is paid into the bank account every month.",
+          "hi": "मंज़ूरी के बाद हर महीने बैंक खाते में पेंशन आएगी।",
+          "ta": "ஒப்புதலுக்குப் பிறகு ஒவ்வொரு மாதமும் வங்கிக் கணக்கில் ஓய்வூதியம் வரும்."
+        }
+      ],
+      "nextStep": {
+        "en": "Get the pension form at the panchayat or taluk office.",
+        "hi": "पंचायत या तहसील कार्यालय से पेंशन फ़ॉर्म लें।",
+        "ta": "ஊராட்சி அல்லது வட்டாட்சியர் அலுவலகத்தில் ஓய்வூதியப் படிவம் பெறுங்கள்."
+      },
+      "link": "https://nsap.nic.in",
+      "tips": [
+        {
+          "when": {
+            "slot": "age",
+            "lt": 60
+          },
+          "text": {
+            "en": "The national old-age pension starts at 60. Some states have their own schemes with different rules, so ask at the office.",
+            "hi": "राष्ट्रीय वृद्धावस्था पेंशन 60 साल से शुरू होती है। कुछ राज्यों की अपनी योजनाओं के नियम अलग हैं, इसलिए कार्यालय में पूछें।",
+            "ta": "தேசிய முதியோர் ஓய்வூதியம் 60 வயதில் தொடங்கும். சில மாநிலங்களில் வேறு விதிகளுடன் சொந்தத் திட்டங்கள் உள்ளன, அலுவலகத்தில் கேளுங்கள்."
+          }
+        },
+        {
+          "when": {
+            "slot": "bpl",
+            "equals": "no"
+          },
+          "text": {
+            "en": "The central scheme is for BPL families, but many states also cover poor families without a BPL card. Carry an income certificate.",
+            "hi": "केंद्रीय योजना BPL परिवारों के लिए है, पर कई राज्य बिना BPL कार्ड वाले गरीब परिवारों को भी शामिल करते हैं। आय प्रमाण पत्र साथ रखें।",
+            "ta": "மத்தியத் திட்டம் BPL குடும்பங்களுக்கானது, ஆனால் பல மாநிலங்கள் BPL கார்டு இல்லாத ஏழைக் குடும்பங்களையும் சேர்க்கின்றன. வருமானச் சான்றிதழ் எடுத்துச் செல்லுங்கள்."
+          }
+        }
+      ],
+      "form": [
+        {
+          "slot": "applicant_name"
+        },
+        {
+          "slot": "age"
+        },
+        {
+          "slot": "bpl"
+        },
+        {
+          "label": {
+            "en": "Father's / husband's name",
+            "hi": "पिता / पति का नाम",
+            "ta": "தந்தை / கணவர் பெயர்"
+          }
+        },
+        {
+          "label": {
+            "en": "Bank / post office account number",
+            "hi": "बैंक / डाकघर खाता नंबर",
+            "ta": "வங்கி / அஞ்சலகக் கணக்கு எண்"
+          },
+          "sensitive": true
+        },
+        {
+          "slot": "state"
+        },
+        {
+          "slot": "district"
+        },
+        {
+          "label": {
+            "en": "Full address",
+            "hi": "पूरा पता",
+            "ta": "முழு முகவரி"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ayushman_card",
+      "icon": "🏥",
+      "name": {
+        "en": "Ayushman Bharat health card (₹5 lakh hospital cover)",
+        "hi": "आयुष्मान भारत कार्ड (₹5 लाख तक इलाज)",
+        "ta": "ஆயுஷ்மான் பாரத் அட்டை (₹5 லட்சம் வரை சிகிச்சை)"
+      },
+      "keywords": [
+        "ayushman",
+        "health card",
+        "health insurance",
+        "treatment",
+        "pmjay",
+        "golden card",
+        "medical",
+        "आयुष्मान",
+        "इलाज",
+        "बीमा",
+        "स्वास्थ्य",
+        "ஆயுஷ்மான்",
+        "மருத்துவக் காப்பீடு",
+        "காப்பீடு",
+        "சிகிச்சை",
+        "மருத்துவ"
+      ],
+      "questions": [
+        "state",
+        "district",
+        "applicant_name",
+        "age",
+        "bpl"
+      ],
+      "office": {
+        "en": "Check eligibility on beneficiary.nha.gov.in or the Ayushman app. The card is made free at a CSC, at an empanelled hospital (Ayushman Mitra desk), or on the app.",
+        "hi": "beneficiary.nha.gov.in या आयुष्मान ऐप पर पात्रता देखें। कार्ड CSC पर, सूचीबद्ध अस्पताल (आयुष्मान मित्र डेस्क) पर या ऐप पर मुफ़्त बनता है।",
+        "ta": "beneficiary.nha.gov.in அல்லது ஆயுஷ்மான் ஆப்பில் தகுதியைப் பாருங்கள். அட்டை இ-சேவை மையம், பட்டியலில் உள்ள மருத்துவமனை (ஆயுஷ்மான் மித்ரா மேசை) அல்லது ஆப்பில் இலவசமாகக் கிடைக்கும்."
+      },
+      "fee": {
+        "en": "Free.",
+        "hi": "मुफ़्त।",
+        "ta": "இலவசம்."
+      },
+      "time": {
+        "en": "The card is usually ready the same day after eKYC.",
+        "hi": "eKYC के बाद कार्ड आमतौर पर उसी दिन बन जाता है।",
+        "ta": "eKYC-க்குப் பிறகு அட்டை பொதுவாக அதே நாளில் தயாராகும்."
+      },
+      "documents": [
+        {
+          "en": "Aadhaar card",
+          "hi": "आधार कार्ड",
+          "ta": "ஆதார் அட்டை"
+        },
+        {
+          "en": "Ration card",
+          "hi": "राशन कार्ड",
+          "ta": "ரேஷன் கார்டு"
+        },
+        {
+          "en": "Mobile phone with the number linked to Aadhaar",
+          "hi": "आधार से जुड़े नंबर वाला मोबाइल",
+          "ta": "ஆதாருடன் இணைக்கப்பட்ட எண் உள்ள மொபைல்"
+        }
+      ],
+      "steps": [
+        {
+          "en": "Check if your family is eligible on beneficiary.nha.gov.in or the Ayushman app, or ask at a CSC.",
+          "hi": "beneficiary.nha.gov.in या आयुष्मान ऐप पर, या CSC पर देखें कि आपका परिवार पात्र है या नहीं।",
+          "ta": "beneficiary.nha.gov.in அல்லது ஆயுஷ்மான் ஆப்பில், அல்லது இ-சேவை மையத்தில் உங்கள் குடும்பம் தகுதியானதா என்று பாருங்கள்."
+        },
+        {
+          "en": "Complete eKYC with Aadhaar (code or face). Type any code yourself; never share it.",
+          "hi": "आधार से eKYC करें (कोड या चेहरा)। कोड खुद डालें; किसी को न बताएँ।",
+          "ta": "ஆதார் மூலம் eKYC செய்யுங்கள் (குறியீடு அல்லது முகம்). குறியீட்டை நீங்களே உள்ளிடுங்கள்; யாரிடமும் சொல்லாதீர்கள்."
+        },
+        {
+          "en": "Download the Ayushman card, or collect it at the CSC or hospital.",
+          "hi": "आयुष्मान कार्ड डाउनलोड करें, या CSC / अस्पताल से लें।",
+          "ta": "ஆயுஷ்மான் அட்டையைப் பதிவிறக்குங்கள், அல்லது இ-சேவை மையம் / மருத்துவமனையில் பெறுங்கள்."
+        },
+        {
+          "en": "Show the card at any empanelled hospital for free treatment up to ₹5 lakh a year per family.",
+          "hi": "किसी भी सूचीबद्ध अस्पताल में कार्ड दिखाकर परिवार को साल में ₹5 लाख तक मुफ़्त इलाज मिलेगा।",
+          "ta": "பட்டியலில் உள்ள எந்த மருத்துவமனையிலும் அட்டையைக் காட்டினால், குடும்பத்துக்கு ஆண்டுக்கு ₹5 லட்சம் வரை இலவச சிகிச்சை."
+        }
+      ],
+      "nextStep": {
+        "en": "Check eligibility at a CSC with your Aadhaar and ration card.",
+        "hi": "आधार और राशन कार्ड लेकर CSC पर पात्रता देखें।",
+        "ta": "ஆதார், ரேஷன் கார்டுடன் இ-சேவை மையத்தில் தகுதியைப் பாருங்கள்."
+      },
+      "link": "https://beneficiary.nha.gov.in",
+      "tips": [
+        {
+          "when": {
+            "slot": "age",
+            "gte": 70
+          },
+          "text": {
+            "en": "Everyone aged 70 or above can get the Ayushman Vay Vandana card, whatever their income.",
+            "hi": "70 साल या उससे ज़्यादा उम्र के हर व्यक्ति को, आय चाहे जो हो, आयुष्मान वय वंदना कार्ड मिल सकता है।",
+            "ta": "70 வயது அல்லது அதற்கு மேற்பட்ட அனைவரும், வருமானம் எதுவாக இருந்தாலும், ஆயுஷ்மான் வய வந்தனா அட்டை பெறலாம்."
+          }
+        }
+      ],
+      "form": [
+        {
+          "slot": "applicant_name"
+        },
+        {
+          "slot": "age"
+        },
+        {
+          "slot": "bpl"
+        },
+        {
+          "label": {
+            "en": "Family members to include",
+            "hi": "शामिल किए जाने वाले परिवार सदस्य",
+            "ta": "சேர்க்க வேண்டிய குடும்ப உறுப்பினர்கள்"
+          }
+        },
+        {
+          "slot": "state"
+        },
+        {
+          "slot": "district"
+        }
+      ]
+    },
+    {
+      "id": "scholarship",
+      "icon": "🎓",
+      "name": {
+        "en": "Scholarship for students",
+        "hi": "छात्रवृत्ति",
+        "ta": "மாணவர் கல்வி உதவித்தொகை"
+      },
+      "keywords": [
+        "scholarship",
+        "student",
+        "fees",
+        "study",
+        "studies",
+        "छात्रवृत्ति",
+        "स्कॉलरशिप",
+        "छात्र",
+        "फ़ीस",
+        "फीस",
+        "உதவித்தொகை",
+        "ஸ்காலர்ஷிப்",
+        "கல்வி உதவி",
+        "மாணவர்",
+        "மாணவி",
+        "கல்லூரி கட்டணம்"
+      ],
+      "questions": [
+        "state",
+        "district",
+        "study_level",
+        "category"
+      ],
+      "office": {
+        "en": "National Scholarship Portal (scholarships.gov.in) or your state's scholarship portal. Your school or college verifies the application.",
+        "hi": "राष्ट्रीय छात्रवृत्ति पोर्टल (scholarships.gov.in) या राज्य का छात्रवृत्ति पोर्टल। आपका स्कूल या कॉलेज आवेदन की जाँच करता है।",
+        "ta": "தேசிய உதவித்தொகை இணையதளம் (scholarships.gov.in) அல்லது மாநில உதவித்தொகை இணையதளம். உங்கள் பள்ளி அல்லது கல்லூரி விண்ணப்பத்தைச் சரிபார்க்கும்."
+      },
+      "fee": {
+        "en": "Free.",
+        "hi": "मुफ़्त।",
+        "ta": "இலவசம்."
+      },
+      "time": {
+        "en": "Every scholarship has its own last date. Check scholarships.gov.in today. The money comes to the student's bank account after verification.",
+        "hi": "हर छात्रवृत्ति की अपनी आख़िरी तारीख़ होती है। आज ही scholarships.gov.in देखिए। जाँच के बाद पैसा छात्र के बैंक खाते में आता है।",
+        "ta": "ஒவ்வொரு உதவித்தொகைக்கும் தனிக் கடைசித் தேதி உண்டு. இன்றே scholarships.gov.in பாருங்கள். சரிபார்ப்புக்குப் பின் பணம் மாணவரின் வங்கிக் கணக்கில் வரும்."
+      },
+      "documents": [
+        {
+          "en": "Student's Aadhaar card",
+          "hi": "छात्र का आधार कार्ड",
+          "ta": "மாணவரின் ஆதார் அட்டை"
+        },
+        {
+          "en": "Parents' income certificate",
+          "hi": "माता-पिता का आय प्रमाण पत्र",
+          "ta": "பெற்றோரின் வருமானச் சான்றிதழ்"
+        },
+        {
+          "en": "Caste / community certificate (for SC, ST, OBC)",
+          "hi": "जाति प्रमाण पत्र (SC, ST, OBC के लिए)",
+          "ta": "சாதிச் சான்றிதழ் (SC, ST, OBC-க்கு)"
+        },
+        {
+          "en": "Last year's mark sheet",
+          "hi": "पिछले साल की मार्कशीट",
+          "ta": "கடந்த ஆண்டு மதிப்பெண் பட்டியல்"
+        },
+        {
+          "en": "Fee receipt and bonafide certificate from the school or college",
+          "hi": "स्कूल या कॉलेज की फ़ीस रसीद और बोनाफ़ाइड प्रमाण पत्र",
+          "ta": "பள்ளி / கல்லூரியின் கட்டண ரசீது மற்றும் படிப்புச் சான்றிதழ் (bonafide)"
+        },
+        {
+          "en": "Student's bank passbook (account linked to Aadhaar)",
+          "hi": "छात्र की बैंक पासबुक (आधार से जुड़ा खाता)",
+          "ta": "மாணவரின் வங்கிப் பாஸ்புக் (ஆதாருடன் இணைந்த கணக்கு)"
+        }
+      ],
+      "steps": [
+        {
+          "en": "First get a One Time Registration (OTR) number on scholarships.gov.in or the NSP OTR app, with Aadhaar and face verification. It is compulsory and lasts for all your studies. A CSC does it for ₹30.",
+          "hi": "पहले scholarships.gov.in या NSP OTR ऐप पर आधार और चेहरे की पहचान से वन टाइम रजिस्ट्रेशन (OTR) नंबर लीजिए। यह ज़रूरी है और पूरी पढ़ाई तक चलता है। CSC में ₹30 लगते हैं।",
+          "ta": "முதலில் scholarships.gov.in அல்லது NSP OTR செயலியில் ஆதார் மற்றும் முக சரிபார்ப்புடன் ஒருமுறைப் பதிவு (OTR) எண் பெறுங்கள். இது கட்டாயம், படிப்பு முழுவதும் செல்லும். CSC மையத்தில் ₹30 கட்டணம்."
+        },
+        {
+          "en": "Choose the scholarship that matches the class and category, and fill in the form.",
+          "hi": "कक्षा और श्रेणी के हिसाब से छात्रवृत्ति चुनें और फ़ॉर्म भरें।",
+          "ta": "வகுப்பு மற்றும் பிரிவுக்கு ஏற்ற உதவித்தொகையைத் தேர்ந்தெடுத்து படிவத்தை நிரப்புங்கள்."
+        },
+        {
+          "en": "Upload the documents and submit before the last date.",
+          "hi": "दस्तावेज़ अपलोड करें और आखिरी तारीख से पहले जमा करें।",
+          "ta": "ஆவணங்களைப் பதிவேற்றி, கடைசி தேதிக்கு முன் சமர்ப்பியுங்கள்."
+        },
+        {
+          "en": "Ask the school or college to verify the application online, then track the status.",
+          "hi": "स्कूल या कॉलेज से ऑनलाइन जाँच करवाएँ, फिर स्थिति देखते रहें।",
+          "ta": "பள்ளி அல்லது கல்லூரியிடம் ஆன்லைன் சரிபார்ப்பு செய்யச் சொல்லுங்கள், பிறகு நிலையைப் பாருங்கள்."
+        }
+      ],
+      "nextStep": {
+        "en": "Collect the documents and register on the scholarship portal.",
+        "hi": "दस्तावेज़ इकट्ठा करें और छात्रवृत्ति पोर्टल पर पंजीकरण करें।",
+        "ta": "ஆவணங்களைச் சேகரித்து உதவித்தொகை இணையதளத்தில் பதிவு செய்யுங்கள்."
+      },
+      "link": "https://scholarships.gov.in",
+      "form": [
+        {
+          "label": {
+            "en": "Student's name",
+            "hi": "छात्र का नाम",
+            "ta": "மாணவரின் பெயர்"
+          }
+        },
+        {
+          "slot": "study_level"
+        },
+        {
+          "slot": "category"
+        },
+        {
+          "label": {
+            "en": "School / college name",
+            "hi": "स्कूल / कॉलेज का नाम",
+            "ta": "பள்ளி / கல்லூரி பெயர்"
+          }
+        },
+        {
+          "label": {
+            "en": "Annual family income (₹)",
+            "hi": "परिवार की सालाना आय (₹)",
+            "ta": "குடும்ப ஆண்டு வருமானம் (₹)"
+          }
+        },
+        {
+          "slot": "state"
+        },
+        {
+          "slot": "district"
+        }
+      ]
+    },
+    {
+      "id": "aadhaar_address",
+      "icon": "🏠",
+      "name": {
+        "en": "Aadhaar address update",
+        "hi": "आधार में पता बदलना",
+        "ta": "ஆதார் முகவரி மாற்றம்"
+      },
+      "keywords": [
+        "aadhaar address",
+        "aadhar address",
+        "address change",
+        "change address",
+        "update aadhaar",
+        "aadhaar update",
+        "aadhaar",
+        "aadhar",
+        "adhar",
+        "आधार",
+        "पता",
+        "एड्रेस",
+        "ஆதார்",
+        "முகவரி",
+        "அட்ரஸ்"
+      ],
+      "questions": [
+        "state",
+        "district",
+        "address_proof",
+        "mobile_linked"
+      ],
+      "office": {
+        "en": "Online at myaadhaar.uidai.gov.in if your mobile is linked to Aadhaar; otherwise at any Aadhaar Seva Kendra or enrolment centre (many post offices and banks).",
+        "hi": "अगर मोबाइल आधार से जुड़ा है तो myaadhaar.uidai.gov.in पर ऑनलाइन; नहीं तो किसी भी आधार सेवा केंद्र या नामांकन केंद्र पर (कई डाकघर और बैंक)।",
+        "ta": "மொபைல் ஆதாருடன் இணைந்திருந்தால் myaadhaar.uidai.gov.in-ல் ஆன்லைனில்; இல்லையென்றால் ஏதாவது ஆதார் சேவை மையம் அல்லது பதிவு மையத்தில் (பல அஞ்சலகங்கள், வங்கிகள்)."
+      },
+      "fee": {
+        "en": "₹75.",
+        "hi": "₹75।",
+        "ta": "₹75."
+      },
+      "time": {
+        "en": "Usually updated within a few days, at most about 30 days.",
+        "hi": "आमतौर पर कुछ दिनों में, ज़्यादा से ज़्यादा लगभग 30 दिन में अपडेट हो जाता है।",
+        "ta": "பொதுவாக சில நாட்களில், அதிகபட்சம் சுமார் 30 நாட்களில் மாறிவிடும்."
+      },
+      "documents": [
+        {
+          "en": "Your Aadhaar card",
+          "hi": "आपका आधार कार्ड",
+          "ta": "உங்கள் ஆதார் அட்டை"
+        },
+        {
+          "en": "Proof of the new address in your name: ration card, bank passbook, electricity / water / gas bill, rent agreement or voter ID",
+          "hi": "आपके नाम पर नए पते का प्रमाण: राशन कार्ड, बैंक पासबुक, बिजली / पानी / गैस बिल, किराया अनुबंध या वोटर आईडी",
+          "ta": "உங்கள் பெயரில் புதிய முகவரிச் சான்று: ரேஷன் கார்டு, வங்கிப் பாஸ்புக், மின் / தண்ணீர் / எரிவாயுக் கட்டண ரசீது, வாடகை ஒப்பந்தம் அல்லது வாக்காளர் அட்டை"
+        },
+        {
+          "en": "Mobile phone with the number linked to Aadhaar (for an online update)",
+          "hi": "आधार से जुड़े नंबर वाला मोबाइल (ऑनलाइन अपडेट के लिए)",
+          "ta": "ஆதாருடன் இணைக்கப்பட்ட எண் உள்ள மொபைல் (ஆன்லைன் மாற்றத்துக்கு)"
+        }
+      ],
+      "steps": [
+        {
+          "en": "If your mobile is linked: open myaadhaar.uidai.gov.in and log in with Aadhaar and the code sent to your phone (type it yourself).",
+          "hi": "अगर मोबाइल जुड़ा है: myaadhaar.uidai.gov.in खोलें और आधार व फ़ोन पर आए कोड से लॉगिन करें (कोड खुद डालें)।",
+          "ta": "மொபைல் இணைந்திருந்தால்: myaadhaar.uidai.gov.in திறந்து, ஆதார் மற்றும் ஃபோனுக்கு வரும் குறியீடு மூலம் உள்நுழையுங்கள் (நீங்களே உள்ளிடுங்கள்)."
+        },
+        {
+          "en": "Choose 'Address update', type the new address and upload the proof.",
+          "hi": "'Address update' चुनें, नया पता लिखें और प्रमाण अपलोड करें।",
+          "ta": "'Address update' தேர்ந்தெடுத்து, புதிய முகவரியை எழுதி, சான்றைப் பதிவேற்றுங்கள்."
+        },
+        {
+          "en": "Pay the fee if asked, and write down the URN (request number).",
+          "hi": "शुल्क माँगा जाए तो भरें, और URN (अनुरोध नंबर) लिख लें।",
+          "ta": "கட்டணம் கேட்டால் செலுத்துங்கள், URN (கோரிக்கை எண்) எழுதி வைத்துக் கொள்ளுங்கள்."
+        },
+        {
+          "en": "Track the status with the URN, then download the updated e-Aadhaar.",
+          "hi": "URN से स्थिति देखें, फिर नया ई-आधार डाउनलोड करें।",
+          "ta": "URN மூலம் நிலையைப் பாருங்கள், பிறகு புதிய இ-ஆதாரைப் பதிவிறக்குங்கள்."
+        }
+      ],
+      "nextStep": {
+        "en": "Update the address online, or visit an Aadhaar Seva Kendra with the proof.",
+        "hi": "पता ऑनलाइन बदलें, या प्रमाण लेकर आधार सेवा केंद्र जाएँ।",
+        "ta": "முகவரியை ஆன்லைனில் மாற்றுங்கள், அல்லது சான்றுடன் ஆதார் சேவை மையம் செல்லுங்கள்."
+      },
+      "link": "https://myaadhaar.uidai.gov.in",
+      "tips": [
+        {
+          "when": {
+            "slot": "mobile_linked",
+            "equals": "no"
+          },
+          "text": {
+            "en": "Without a linked mobile you can't update online. Visit an Aadhaar Seva Kendra; you can link your mobile number in the same visit.",
+            "hi": "मोबाइल जुड़ा न हो तो ऑनलाइन अपडेट नहीं होगा। आधार सेवा केंद्र जाएँ; उसी समय मोबाइल नंबर भी जुड़वा सकते हैं।",
+            "ta": "மொபைல் இணைக்கப்படவில்லை என்றால் ஆன்லைனில் மாற்ற முடியாது. ஆதார் சேவை மையத்துக்குச் செல்லுங்கள்; அதே நேரத்தில் மொபைல் எண்ணையும் இணைக்கலாம்."
+          }
+        },
+        {
+          "when": {
+            "slot": "address_proof",
+            "equals": "no"
+          },
+          "text": {
+            "en": "If you have no address proof in your name, you can update through the head of family (HoF), or with a certificate from a gazetted officer or village head. Ask at the Aadhaar centre.",
+            "hi": "अगर आपके नाम पर पते का प्रमाण नहीं है, तो परिवार के मुखिया (HoF) के ज़रिए, या राजपत्रित अधिकारी / ग्राम प्रधान के प्रमाण पत्र से अपडेट हो सकता है। आधार केंद्र पर पूछें।",
+            "ta": "உங்கள் பெயரில் முகவரிச் சான்று இல்லையென்றால், குடும்பத் தலைவர் (HoF) மூலம், அல்லது அரசிதழ் அலுவலர் / ஊராட்சித் தலைவர் சான்றிதழ் மூலம் மாற்றலாம். ஆதார் மையத்தில் கேளுங்கள்."
+          }
+        }
+      ],
+      "form": [
+        {
+          "label": {
+            "en": "Name as in Aadhaar",
+            "hi": "आधार के अनुसार नाम",
+            "ta": "ஆதாரில் உள்ள பெயர்"
+          }
+        },
+        {
+          "label": {
+            "en": "Aadhaar number",
+            "hi": "आधार नंबर",
+            "ta": "ஆதார் எண்"
+          },
+          "sensitive": true
+        },
+        {
+          "label": {
+            "en": "New address",
+            "hi": "नया पता",
+            "ta": "புதிய முகவரி"
+          }
+        },
+        {
+          "slot": "address_proof"
+        },
+        {
+          "slot": "mobile_linked"
+        },
+        {
+          "slot": "state"
+        },
+        {
+          "slot": "district"
+        }
+      ]
+    }
+  ]
+}

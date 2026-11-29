@@ -1,0 +1,220 @@
+<div class="voice">
+  @if (progress(); as p) {
+    <div class="progress" role="status">
+      <div class="progress-inner">
+        <span class="progress-title">{{ p.title }}</span>
+        <span class="progress-step">{{ lang.t('progress', { step: '' + p.step, total: '' + p.total }) }}</span>
+      </div>
+      <span class="progress-track" aria-hidden="true"><span class="progress-bar" [style.width.%]="((p.step - 1) / p.total) * 100"></span></span>
+    </div>
+  }
+
+  <div class="toolbar">
+    <span class="engine" [class.wispr]="speech.engine() === 'wispr'" [attr.title]="speech.engine() === 'wispr' ? 'Speech-to-text by Wispr Flow' : 'Speech-to-text by this browser'">
+      <vk-icon name="mic" />{{ speech.engine() === 'wispr' ? 'Wispr Flow' : 'Browser speech' }}
+    </span>
+    <button type="button" class="text-btn" (click)="voiceSheet.open()"><vk-icon name="speaker" /><span>{{ lang.t('voiceLabel') }}</span></button>
+    <button type="button" class="text-btn" (click)="restart()" [disabled]="!ready()"><vk-icon name="restart" /><span>{{ lang.t('startOver') }}</span></button>
+  </div>
+
+  @if (soundProblem(); as problem) {
+    <div class="sound callout" role="alert">
+      <vk-icon name="speaker" />
+      <div>
+        <strong>{{ problem === 'no-voice' ? lang.t('noVoiceHere', { lang: lang.info().native }) : lang.t('noSound') }}</strong>
+        <p>{{ problem === 'no-voice' ? lang.t('noVoiceFix') : lang.t('noSoundFix') }}</p>
+        <div class="row">
+          @if (edgeLink) { <button type="button" class="btn btn-primary" (click)="openEdge()"><vk-icon name="link" /><span>{{ lang.t('openEdge') }}</span></button> }
+          <button type="button" class="btn btn-secondary" (click)="testVoice()"><vk-icon name="play" /><span>{{ lang.t('testVoice') }}</span></button>
+        </div>
+      </div>
+    </div>
+  }
+
+  <section #log class="log" aria-live="polite" aria-relevant="additions" [attr.aria-busy]="!ready()">
+    @if (!ready()) {
+      <p class="notice"><vk-icon name="clock" /><span>{{ lang.ui('loadingModule') }}</span></p>
+    }
+    @for (e of entries(); track e.id) {
+      @switch (e.kind) {
+        @case ('bot') {
+          <div class="msg bot">
+            <img class="avatar" src="/icon.svg" alt="" width="26" height="26" />
+            <div class="text">{{ e.text }}</div>
+            <button type="button" class="replay" [attr.aria-label]="lang.t('replay')" (click)="replay(e.text)"><vk-icon name="speaker" /></button>
+          </div>
+        }
+        @case ('user') {
+          <div class="msg user"><div class="text">{{ e.text }}</div></div>
+        }
+        @case ('notice') {
+          <p class="notice"><vk-icon [name]="e.icon" /><span>{{ e.text }}</span></p>
+        }
+        @case ('home') {
+          <section class="home">
+            <div class="hero">
+              <button type="button" class="orb-btn" [attr.aria-label]="lang.t('tapToSpeak')" (click)="toggleMic()">
+                <span class="orb"><vk-icon name="mic" /></span>
+              </button>
+              <div>
+                <h1>{{ lang.t('homeGreeting') }}</h1>
+                <p>{{ lang.t('homeTitle') }}</p>
+                <p class="tagline">{{ lang.t('tagline') }}</p>
+              </div>
+            </div>
+            <p class="section-label">{{ lang.t('chooseService') }}</p>
+            <div class="grid-2 grid-3-wide">
+              @for (item of e.items; track item.value) {
+                <button type="button" class="svc" (click)="handleUser(item.value, 0, item.label)">
+                  <span class="svc-icon"><vk-icon [name]="item.icon" /></span><span>{{ short(item.label) }}</span>
+                </button>
+              }
+            </div>
+          </section>
+        }
+        @case ('card') {
+          <article class="card answer">
+            <header class="card-head">
+              <span class="svc-icon"><vk-icon [name]="e.card.id" /></span>
+              <div><p class="eyebrow">{{ lang.t('answerIntro') }}</p><h2>{{ e.card.title }}</h2></div>
+            </header>
+            @if (e.card.tips.length) {
+              <div class="callout">
+                <vk-icon name="alert" />
+                <div><strong>{{ lang.t('tipsLabel') }}</strong>@for (tip of e.card.tips; track tip) { <p>{{ tip }}</p> }</div>
+              </div>
+            }
+            <div class="facts">
+              <div class="fact"><vk-icon name="pin" /><div><span class="fact-label">{{ lang.t('whereLabel') }}</span><p>{{ e.card.office }}</p></div></div>
+              <div class="fact"><vk-icon name="rupee" /><div><span class="fact-label">{{ lang.t('feeLabel') }}</span><p>{{ e.card.fee }}</p></div></div>
+              <div class="fact"><vk-icon name="clock" /><div><span class="fact-label">{{ lang.t('timeLabel') }}</span><p>{{ e.card.time }}</p></div></div>
+            </div>
+            <section class="block">
+              <h3 class="block-title"><vk-icon name="files" />{{ lang.t('docsLabel') }}</h3>
+              <p class="hint">{{ lang.t('docsHint') }}</p>
+              <ul class="checklist">
+                @for (d of e.card.documents; track d) {
+                  <li>
+                    <button type="button" class="check" [attr.aria-pressed]="!!checked()[e.id + ':' + d]" (click)="toggleDoc(e.id, d)">
+                      <span class="box"><vk-icon name="check" /></span><span class="doc">{{ d }}</span>
+                    </button>
+                  </li>
+                }
+              </ul>
+            </section>
+            <section class="block">
+              <h3 class="block-title"><vk-icon name="steps" />{{ lang.t('stepsLabel') }}</h3>
+              <ol class="timeline">
+                @for (s of e.card.steps; track $index) { <li><span class="dot">{{ $index + 1 }}</span><p>{{ s }}</p></li> }
+              </ol>
+            </section>
+            <div class="next"><vk-icon name="pin" /><span>{{ e.card.nextStep }}</span></div>
+            <div class="actions">
+              <button type="button" class="btn btn-secondary" (click)="readCard(e.card)"><vk-icon name="speaker" /><span>{{ lang.t('readAloud') }}</span></button>
+              <button type="button" class="btn btn-secondary" (click)="share(e.card)"><vk-icon name="share" /><span>{{ lang.t('share') }}</span></button>
+            </div>
+            <p class="source">
+              <vk-icon name="shield" />
+              <span>{{ lang.t('officialSource') }}: <a [href]="e.card.link" target="_blank" rel="noopener noreferrer">{{ source(e.card.link) }}</a>@if (e.card.lastVerified) { · {{ lang.t('lastVerified') }} {{ e.card.lastVerified }} } · {{ lang.t('sampleData') }}</span>
+            </p>
+          </article>
+        }
+        @case ('eligible') {
+          <article class="card eligible">
+            <h2 class="elig-title"><vk-icon name="sparkle" /><span>{{ e.card.title }}</span></h2>
+            @for (item of e.card.items; track item.id) {
+              <button type="button" class="elig-item" (click)="handleUser(item.value, 0, item.name)">
+                <span class="svc-icon"><vk-icon [name]="item.id" /></span><span class="grow">{{ item.name }}</span><vk-icon name="chevron" />
+              </button>
+            }
+          </article>
+        }
+        @case ('form') {
+          <article class="card paper" [class.final]="e.final" [class.print-me]="printingId() === e.id">
+            <header class="card-head">
+              <span class="svc-icon"><vk-icon [name]="e.form.id || 'pen'" /></span>
+              <div>
+                <p class="eyebrow">{{ e.form.kind }}</p>
+                <h2>{{ e.form.title }}</h2>
+                <span class="paper-date">{{ lang.t('date') }}: {{ e.form.date }}</span>
+                @if (e.final) { <span class="ready"><vk-icon name="check" /><span>{{ lang.t('readyForm') }}</span></span> }
+              </div>
+            </header>
+            <div class="fields">
+              @for (f of e.form.fields; track f.number) {
+                @if (e.interactive) {
+                  <button type="button" class="field" (click)="handleUser('' + f.number, 0, f.number + '. ' + f.label)">
+                    <span class="num">{{ f.number }}</span><span class="label">{{ f.label }}</span>
+                    @if (f.value) { <span class="value">{{ f.value }}</span> }
+                    @else if (f.sensitive) { <span class="value locked"><vk-icon name="lock" /><span>{{ lang.t('fillByHand') }}</span></span> }
+                    @else { <span class="value blank">{{ lang.t('fillByHand') }}</span> }
+                  </button>
+                } @else {
+                  <div class="field">
+                    <span class="num">{{ f.number }}</span><span class="label">{{ f.label }}</span>
+                    @if (f.value) { <span class="value">{{ f.value }}</span> }
+                    @else if (f.sensitive) { <span class="value locked"><vk-icon name="lock" /><span>{{ lang.t('fillByHand') }}</span></span> }
+                    @else { <span class="value blank">{{ lang.t('fillByHand') }}</span> }
+                  </div>
+                }
+              }
+              <div class="field"><span class="num">✎</span><span class="label">{{ lang.t('signature') }}</span><span class="sign-line"></span></div>
+            </div>
+            <div class="actions no-print">
+              <button type="button" class="btn btn-primary" (click)="print(e.id)"><vk-icon name="download" /><span>{{ lang.t('download') }}</span></button>
+            </div>
+            <section class="block">
+              <h3 class="block-title"><vk-icon name="files" />{{ lang.t('docsLabel') }}</h3>
+              <ul class="checklist">
+                @for (d of e.form.checklist; track d) { <li><div class="check"><span class="box"><vk-icon name="check" /></span><span class="doc">{{ d }}</span></div></li> }
+              </ul>
+            </section>
+            <div class="next"><vk-icon name="pin" /><span>{{ e.form.nextStep }}</span></div>
+            <p class="source"><vk-icon name="shield" /><span>{{ lang.t('officialSource') }}: <a [href]="e.form.link" target="_blank" rel="noopener noreferrer">{{ source(e.form.link) }}</a> · {{ lang.t('sampleData') }}</span></p>
+          </article>
+        }
+      }
+    }
+  </section>
+
+  <footer class="dock" [attr.data-mode]="status()">
+    <div class="dock-inner">
+      <div class="chips" role="group" [attr.aria-label]="'Quick replies'">
+        @for (c of chips(); track c.value) {
+          <button type="button" class="chip" [class.yes]="c.value === 'yes'" [class.no]="c.value === 'no'" (click)="handleUser(c.value, 0, c.label)">
+            @if (c.icon) { <vk-icon [name]="c.icon" /> }
+            @if (c.value === 'yes') { <vk-icon name="check" /> }
+            <span>{{ c.icon ? short(c.label) : c.label }}</span>
+          </button>
+        }
+      </div>
+      <div class="live" aria-live="polite">
+        <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="live-label">{{ statusLabel() }}</span>
+        @if (speech.interim()) { <span class="live-text">{{ speech.interim() }}</span> }
+      </div>
+      <form class="composer" (ngSubmit)="send()" autocomplete="off">
+        <input name="text" [(ngModel)]="text" type="text" inputmode="text" enterkeyhint="send" maxlength="400" [placeholder]="lang.t('typeHere')" [attr.aria-label]="lang.t('typeHere')" />
+        @if (text.trim()) {
+          <button type="submit" class="send" [attr.aria-label]="lang.t('send')"><vk-icon name="send" /></button>
+        }
+        <button type="button" class="mic" [attr.data-mode]="status()" [attr.aria-label]="statusLabel()" (click)="toggleMic()" [disabled]="!ready()">
+          <span class="mic-glow" aria-hidden="true"></span>
+          @if (status() === 'listening' || status() === 'speaking' || status() === 'starting') { <vk-icon name="stop" /> } @else { <vk-icon name="mic" /> }
+        </button>
+      </form>
+    </div>
+  </footer>
+</div>
+
+<vk-sheet #voiceSheet [heading]="lang.t('voiceLabel')" [closeLabel]="lang.ui('close')">
+  <div class="voice-pick">
+    <label class="sr-only" for="voice-select">{{ lang.t('voiceLabel') }}</label>
+    <select id="voice-select" class="select" [disabled]="!voices().length" [value]="speech.chosenVoice(lang.code())" (change)="chooseVoice($any($event.target).value)">
+      <option value="">{{ lang.t('autoVoice') }}</option>
+      @for (v of voices(); track v.voiceURI) { <option [value]="v.voiceURI">{{ voiceLabel(v) }}</option> }
+    </select>
+    <button type="button" class="btn btn-secondary" (click)="testVoice()"><vk-icon name="play" /><span>{{ lang.t('testVoice') }}</span></button>
+  </div>
+  @if (voiceTip()) { <p class="field-help tip">{{ voiceTip() }}</p> }
+</vk-sheet>

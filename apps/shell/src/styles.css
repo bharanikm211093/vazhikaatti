@@ -1,0 +1,14 @@
+/* Shell-only global styles. The design system comes from libs/ui/src/styles/vazhikaatti.css
+   (listed before this file in project.json), after the Angular Material theme so our tokens win. */
+
+/* Angular Material snack bar and progress bar, tuned to the design tokens */
+.mat-mdc-snack-bar-container {
+  --mat-snack-bar-container-color: var(--text);
+  --mat-snack-bar-supporting-text-color: var(--bg);
+  --mat-snack-bar-button-color: var(--brand-line);
+  --mat-snack-bar-container-shape: 14px;
+}
+.mat-mdc-progress-bar {
+  --mat-progress-bar-active-indicator-color: var(--brand);
+  --mat-progress-bar-track-color: var(--brand-soft);
+}

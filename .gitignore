@@ -34,3 +34,10 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+.angular
+
+# --- Build tooling caches ---
+.nx/
+.angular/
+tmp/

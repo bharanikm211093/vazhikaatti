@@ -1,0 +1,21 @@
+{
+  "mfe-auth": "/mfe/mfe-auth/remoteEntry.json",
+  "mfe-voice": "/mfe/mfe-voice/remoteEntry.json",
+  "mfe-schemes": "/mfe/mfe-schemes/remoteEntry.json",
+  "mfe-services": "/mfe/mfe-services/remoteEntry.json",
+  "mfe-land": "/mfe/mfe-land/remoteEntry.json",
+  "mfe-certificates": "/mfe/mfe-certificates/remoteEntry.json",
+  "mfe-education": "/mfe/mfe-education/remoteEntry.json",
+  "mfe-employment": "/mfe/mfe-employment/remoteEntry.json",
+  "mfe-agriculture": "/mfe/mfe-agriculture/remoteEntry.json",
+  "mfe-healthcare": "/mfe/mfe-healthcare/remoteEntry.json",
+  "mfe-business": "/mfe/mfe-business/remoteEntry.json",
+  "mfe-legal": "/mfe/mfe-legal/remoteEntry.json",
+  "mfe-grievance": "/mfe/mfe-grievance/remoteEntry.json",
+  "mfe-fraud": "/mfe/mfe-fraud/remoteEntry.json",
+  "mfe-wallet": "/mfe/mfe-wallet/remoteEntry.json",
+  "mfe-dashboard": "/mfe/mfe-dashboard/remoteEntry.json",
+  "mfe-notifications": "/mfe/mfe-notifications/remoteEntry.json",
+  "mfe-analytics": "/mfe/mfe-analytics/remoteEntry.json",
+  "mfe-admin": "/mfe/mfe-admin/remoteEntry.json"
+}

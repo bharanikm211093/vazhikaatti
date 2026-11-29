@@ -1,0 +1,21 @@
+{
+  "mfe-auth": "http://localhost:4201/remoteEntry.json",
+  "mfe-voice": "http://localhost:4202/remoteEntry.json",
+  "mfe-schemes": "http://localhost:4203/remoteEntry.json",
+  "mfe-services": "http://localhost:4204/remoteEntry.json",
+  "mfe-land": "http://localhost:4205/remoteEntry.json",
+  "mfe-certificates": "http://localhost:4206/remoteEntry.json",
+  "mfe-education": "http://localhost:4207/remoteEntry.json",
+  "mfe-employment": "http://localhost:4208/remoteEntry.json",
+  "mfe-agriculture": "http://localhost:4209/remoteEntry.json",
+  "mfe-healthcare": "http://localhost:4210/remoteEntry.json",
+  "mfe-business": "http://localhost:4211/remoteEntry.json",
+  "mfe-legal": "http://localhost:4212/remoteEntry.json",
+  "mfe-grievance": "http://localhost:4213/remoteEntry.json",
+  "mfe-fraud": "http://localhost:4214/remoteEntry.json",
+  "mfe-wallet": "http://localhost:4215/remoteEntry.json",
+  "mfe-dashboard": "http://localhost:4216/remoteEntry.json",
+  "mfe-notifications": "http://localhost:4217/remoteEntry.json",
+  "mfe-analytics": "http://localhost:4218/remoteEntry.json",
+  "mfe-admin": "http://localhost:4219/remoteEntry.json"
+}

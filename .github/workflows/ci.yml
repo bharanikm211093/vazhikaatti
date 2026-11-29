@@ -1,0 +1,47 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    env:
+      NX_DAEMON: "false"
+      NX_NO_CLOUD: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Smoke test (no keys)
+        run: |
+          node server/server.js &
+          sleep 5
+          curl -fsS http://localhost:3000/api/health
+          curl -fsS http://localhost:3000/ | grep -q "What do you need help with today?"
+          curl -fsS http://localhost:3000/mfe/mfe-voice/remoteEntry.json > /dev/null
+
+  # Exactly what a judge does: docker compose up, no .env, no keys.
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up -d --build
+      - name: The app answers on port 3000 without any key
+        run: |
+          for i in $(seq 1 60); do curl -fsS http://localhost:3000/api/health && break; sleep 2; done
+          curl -fsS http://localhost:3000/ | grep -q "What do you need help with today?"
+          curl -fsS http://localhost:3000/mfe/mfe-voice/remoteEntry.json > /dev/null
+          curl -fsS http://localhost:3000/data/lang/te.json > /dev/null
+          curl -fsS http://localhost:3000/data/services.json > /dev/null
+      - if: always()
+        run: docker compose logs

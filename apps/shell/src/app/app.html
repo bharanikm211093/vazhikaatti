@@ -1,0 +1,118 @@
+<a class="skip-link" href="#main">{{ lang.ui('skip') }}</a>
+
+<div class="frame">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" routerLink="/" aria-label="Vazhikaatti Wayfinder, home">
+        <img class="brand-mark" src="/icon.svg" alt="" width="30" height="30" />
+        <span class="brand-text"><span class="brand-name">Vazhikaatti</span><span class="brand-sub">Wayfinder</span></span>
+      </a>
+      <div class="topbar-actions">
+        <button type="button" class="pill-btn" aria-haspopup="dialog" (click)="langSheet.open()">
+          <vk-icon name="globe" /><span>{{ lang.info().native }}</span>
+        </button>
+        <a class="icon-btn" routerLink="/auth" [attr.aria-label]="session.signedIn() ? lang.ui('signedInAs', { name: session.displayName() }) : lang.ui('signIn')">
+          <vk-icon [name]="session.signedIn() ? 'user' : 'logIn'" />
+        </a>
+        <button type="button" class="icon-btn" aria-haspopup="dialog" [attr.aria-label]="lang.ui('settings')" (click)="settingsSheet.open()">
+          <vk-icon name="sliders" />
+        </button>
+      </div>
+    </div>
+    @if (navigating()) {
+      <mat-progress-bar mode="indeterminate" class="nav-progress" [attr.aria-label]="lang.ui('loadingModule')" />
+    }
+  </header>
+
+  @if (!online()) {
+    <div class="banner offline" role="status">
+      <vk-icon name="wifiOff" /><span>{{ lang.ui('offline') }}</span>
+      <a routerLink="/emergency" class="banner-link">{{ lang.ui('emergency') }}</a>
+    </div>
+  }
+  @if (outbox.pending()) {
+    <div class="banner info" role="status"><vk-icon name="clock" /><span>{{ lang.ui('queued', { count: outbox.pending() }) }}</span></div>
+  }
+
+  <div class="body">
+    <nav class="rail" aria-label="Sections">
+      <a class="rail-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"><vk-icon name="home" /><span>{{ lang.ui('home') }}</span></a>
+      <a class="rail-link speak" routerLink="/voice" routerLinkActive="active"><vk-icon name="mic" /><span>{{ lang.ui('speak') }}</span></a>
+      @for (g of rail(); track g.group) {
+        <div class="rail-group">
+          @for (d of g.items; track d.id) {
+            <a class="rail-link" [routerLink]="'/' + d.id" routerLinkActive="active">
+              <vk-icon [name]="d.icon" /><span>{{ d.label }}</span>
+              @if (d.id === 'notifications' && citizen.unread()) { <span class="count" aria-label="unread">{{ citizen.unread() }}</span> }
+            </a>
+          }
+        </div>
+      }
+      <a class="rail-link danger" routerLink="/emergency" routerLinkActive="active"><vk-icon name="phone" /><span>{{ lang.ui('emergency') }}</span></a>
+    </nav>
+
+    <main id="main" class="main" tabindex="-1">
+      <router-outlet />
+    </main>
+  </div>
+
+  <nav class="tabbar" aria-label="Main">
+    <a class="tab" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"><vk-icon name="home" /><span>{{ lang.ui('home') }}</span></a>
+    <a class="tab" routerLink="/dashboard" routerLinkActive="active"><vk-icon name="layout" /><span>{{ lang.ui('tasks') }}</span></a>
+    <a class="tab speak" routerLink="/voice" routerLinkActive="active" [attr.aria-label]="lang.ui('speak')">
+      <span class="speak-orb"><vk-icon name="mic" /></span><span>{{ lang.ui('speak') }}</span>
+    </a>
+    <a class="tab" routerLink="/wallet" routerLinkActive="active"><vk-icon name="wallet" /><span>{{ lang.ui('documents') }}</span></a>
+    <a class="tab" routerLink="/menu" routerLinkActive="active">
+      <vk-icon name="grid" /><span>{{ lang.ui('more') }}</span>
+      @if (citizen.unread()) { <span class="dot-badge" aria-hidden="true"></span> }
+    </a>
+  </nav>
+</div>
+
+<vk-sheet #langSheet [heading]="lang.ui('chooseLanguage')" [closeLabel]="lang.ui('close')">
+  <div class="lang-grid">
+    @for (l of lang.all; track l.code) {
+      <button type="button" class="lang-option" [attr.lang]="l.code" [attr.aria-current]="l.code === lang.code()" (click)="chooseLanguage(l.code)">
+        <span class="native">{{ l.native }}</span>
+        <span class="english">{{ l.english }} @if (!builtIn.includes(l.code)) { <vk-icon name="sparkle" /> }</span>
+        <span class="tick"><vk-icon name="check" /></span>
+      </button>
+    }
+  </div>
+</vk-sheet>
+
+<vk-sheet #settingsSheet [heading]="lang.ui('settings')" [closeLabel]="lang.ui('close')">
+  <div class="setting">
+    <span class="setting-label">{{ lang.ui('language') }}</span>
+    <button type="button" class="setting-value" (click)="openLanguageFromSettings()">
+      <span>{{ lang.info().native }} · {{ lang.info().english }}</span><vk-icon name="chevron" />
+    </button>
+  </div>
+  <div class="setting">
+    <span class="setting-label">{{ lang.ui('mode') }}</span>
+    <vk-segmented [options]="modeOptions()" [value]="theme.state().mode" (valueChange)="setMode($event)" [ariaLabel]="lang.ui('mode')" class="wrap" />
+    <p class="field-help">{{ lang.ui('modeHint') }}</p>
+  </div>
+  <div class="setting">
+    <span class="setting-label">{{ lang.ui('textSize') }}</span>
+    <vk-segmented [options]="textOptions()" [value]="theme.state().text" (valueChange)="setText($event)" [ariaLabel]="lang.ui('textSize')" />
+  </div>
+  <div class="setting">
+    <span class="setting-label">{{ lang.ui('theme') }}</span>
+    <vk-segmented [options]="themeOptions()" [value]="theme.state().theme" (valueChange)="setTheme($event)" [ariaLabel]="lang.ui('theme')" />
+  </div>
+  <div class="setting">
+    <vk-switch [label]="lang.ui('highContrast')" [hint]="lang.ui('highContrastHint')" [checked]="theme.state().contrast === 'high'" (checkedChange)="theme.update({ contrast: $event ? 'high' : 'normal' })" />
+  </div>
+  <div class="setting">
+    <vk-switch [label]="lang.ui('reduceMotion')" [hint]="lang.ui('reduceMotionHint')" [checked]="theme.state().motion === 'reduce'" (checkedChange)="theme.update({ motion: $event ? 'reduce' : 'normal' })" />
+  </div>
+  <div class="setting">
+    <span class="setting-label">{{ lang.t('speedLabel') }}</span>
+    <vk-segmented [options]="rateOptions()" [value]="speech.rate()" (valueChange)="setRate($event)" [ariaLabel]="lang.t('speedLabel')" />
+  </div>
+  <div class="setting">
+    <vk-switch [label]="lang.t('handsFree')" [hint]="lang.t('handsFreeHint')" [checked]="speech.handsFree()" (checkedChange)="speech.setHandsFree($event)" />
+  </div>
+</vk-sheet>

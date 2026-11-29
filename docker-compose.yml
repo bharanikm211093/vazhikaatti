@@ -1,0 +1,15 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      # Optional. Without a key the app runs in rule-based mode (English, Hindi, Tamil text).
+      # Optional. Wispr Flow speech-to-text; without it the browser recogniser is used.
+      WISPR_API_KEY: ${WISPR_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-opus-5-5}
+      # Optional. Public hostname when deployed (allowed by Angular SSR's host check). localhost works without it.
+      PUBLIC_HOST: ${PUBLIC_HOST:-}
+    restart: unless-stopped

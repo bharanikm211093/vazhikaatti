@@ -1,0 +1,141 @@
+{
+  "name": "mfe-wallet",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "vk",
+  "sourceRoot": "apps/mfe-wallet/src",
+  "tags": [
+    "type:remote",
+    "scope:citizen"
+  ],
+  "implicitDependencies": [
+    "core",
+    "ui",
+    "voice",
+    "state"
+  ],
+  "targets": {
+    "build": {
+      "executor": "@angular-architects/native-federation:build",
+      "defaultConfiguration": "production",
+      "options": {
+        "cacheExternalArtifacts": true,
+        "cachePath": "node_modules/.cache/native-federation/mfe-wallet",
+        "tsConfig": "apps/mfe-wallet/tsconfig.federation.json"
+      },
+      "configurations": {
+        "production": {
+          "target": "mfe-wallet:esbuild:production"
+        },
+        "development": {
+          "target": "mfe-wallet:esbuild:development",
+          "dev": true
+        }
+      },
+      "outputs": [
+        "{workspaceRoot}/dist/apps/mfe-wallet"
+      ]
+    },
+    "serve": {
+      "executor": "@angular-architects/native-federation:build",
+      "options": {
+        "cachePath": "node_modules/.cache/native-federation/mfe-wallet",
+        "target": "mfe-wallet:serve-original:development",
+        "tsConfig": "apps/mfe-wallet/tsconfig.federation.json",
+        "rebuildDelay": 500,
+        "cacheExternalArtifacts": true,
+        "dev": true,
+        "devServer": true,
+        "port": 0
+      }
+    },
+    "esbuild": {
+      "executor": "@angular/build:application",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "defaultConfiguration": "production",
+      "options": {
+        "outputPath": "dist/apps/mfe-wallet",
+        "browser": "apps/mfe-wallet/src/main.ts",
+        "tsConfig": "apps/mfe-wallet/tsconfig.app.json",
+        "assets": [
+          {
+            "glob": "fonts/*",
+            "input": "libs/assets/public"
+          },
+          {
+            "glob": "data/*.json",
+            "input": "libs/assets/public"
+          },
+          {
+            "glob": "data/lang/*.json",
+            "input": "libs/assets/public"
+          },
+          {
+            "glob": "icon.svg",
+            "input": "libs/assets/public"
+          },
+          {
+            "glob": "**/*",
+            "input": "apps/mfe-wallet/public"
+          }
+        ],
+        "styles": [
+          "node_modules/@angular/material/prebuilt-themes/azure-blue.css",
+          "libs/ui/src/styles/vazhikaatti.css",
+          "apps/mfe-wallet/src/styles.css"
+        ],
+        "polyfills": [
+          "es-module-shims"
+        ],
+        "optimization": {
+          "scripts": true,
+          "styles": {
+            "minify": true,
+            "inlineCritical": false
+          },
+          "fonts": false
+        }
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "900kb",
+              "maximumError": "2mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "8kb",
+              "maximumError": "16kb"
+            }
+          ],
+          "outputHashing": "all"
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      }
+    },
+    "serve-original": {
+      "continuous": true,
+      "executor": "@angular/build:dev-server",
+      "defaultConfiguration": "development",
+      "options": {
+        "port": 4215
+      },
+      "configurations": {
+        "production": {
+          "buildTarget": "mfe-wallet:esbuild:production"
+        },
+        "development": {
+          "buildTarget": "mfe-wallet:esbuild:development"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Vazhikaatti | Wayfinder · வழிகாட்டி",
+  "short_name": "Vazhikaatti",
+  "description": "Your Rights. Your Government. Your Guide. A voice-first companion for Indian government services.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fafaf9",
+  "theme_color": "#0f766e",
+  "lang": "en",
+  "categories": ["government", "utilities", "education"],
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Speak", "url": "/voice", "icons": [{ "src": "/icon.svg", "sizes": "any" }] },
+    { "name": "Emergency", "url": "/emergency", "icons": [{ "src": "/icon.svg", "sizes": "any" }] }
+  ]
+}

@@ -1,0 +1,12 @@
+node_modules
+dist
+.nx
+.angular
+tmp
+.git
+.env
+.env.*
+!.env.example
+*.log
+docs
+test

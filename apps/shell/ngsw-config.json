@@ -1,0 +1,64 @@
+{
+  "$schema": "../../node_modules/@angular/service-worker/config/schema.json",
+  "index": "/index.csr.html",
+  "assetGroups": [
+    {
+      "name": "app-shell",
+      "installMode": "prefetch",
+      "updateMode": "prefetch",
+      "resources": {
+        "files": [
+          "/index.csr.html",
+          "/manifest.webmanifest",
+          "/icon.svg",
+          "/main-*.js",
+          "/polyfills-*.js",
+          "/chunk-*.js",
+          "/styles-*.css",
+          "/remoteEntry.json",
+          "/importmap.json",
+          "/federation.manifest.json"
+        ]
+      }
+    },
+    {
+      "name": "fonts-and-data",
+      "installMode": "prefetch",
+      "updateMode": "prefetch",
+      "resources": {
+        "files": ["/fonts/*.woff2", "/data/*.json"]
+      }
+    },
+    {
+      "name": "language-text",
+      "installMode": "lazy",
+      "updateMode": "prefetch",
+      "resources": { "files": ["/data/lang/*.json"] }
+    },
+    {
+      "name": "federation-shared",
+      "installMode": "lazy",
+      "updateMode": "prefetch",
+      "resources": {
+        "files": ["/_*.js", "/rxjs*.js", "/tslib*.js", "/browser-*.js"]
+      }
+    },
+    {
+      "name": "microfrontends",
+      "installMode": "lazy",
+      "updateMode": "prefetch",
+      "resources": {
+        "urls": ["/mfe/**"]
+      }
+    }
+  ],
+  "dataGroups": [
+    {
+      "name": "api-health",
+      "urls": ["/api/health"],
+      "cacheConfig": { "strategy": "freshness", "maxSize": 1, "maxAge": "1d", "timeout": "3s" }
+    }
+  ],
+  "navigationUrls": ["/**", "!/**/*.*", "!/api/**", "!/mfe/**"],
+  "navigationRequestStrategy": "freshness"
+}

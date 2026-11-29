@@ -1,0 +1,141 @@
+{
+  "name": "mfe-voice",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "vk",
+  "sourceRoot": "apps/mfe-voice/src",
+  "tags": [
+    "type:remote",
+    "scope:citizen"
+  ],
+  "implicitDependencies": [
+    "core",
+    "ui",
+    "voice",
+    "state"
+  ],
+  "targets": {
+    "build": {
+      "executor": "@angular-architects/native-federation:build",
+      "defaultConfiguration": "production",
+      "options": {
+        "cacheExternalArtifacts": true,
+        "cachePath": "node_modules/.cache/native-federation/mfe-voice",
+        "tsConfig": "apps/mfe-voice/tsconfig.federation.json"
+      },
+      "configurations": {
+        "production": {
+          "target": "mfe-voice:esbuild:production"
+        },
+        "development": {
+          "target": "mfe-voice:esbuild:development",
+          "dev": true
+        }
+      },
+      "outputs": [
+        "{workspaceRoot}/dist/apps/mfe-voice"
+      ]
+    },
+    "serve": {
+      "executor": "@angular-architects/native-federation:build",
+      "options": {
+        "cachePath": "node_modules/.cache/native-federation/mfe-voice",
+        "target": "mfe-voice:serve-original:development",
+        "tsConfig": "apps/mfe-voice/tsconfig.federation.json",
+        "rebuildDelay": 500,
+        "cacheExternalArtifacts": true,
+        "dev": true,
+        "devServer": true,
+        "port": 0
+      }
+    },
+    "esbuild": {
+      "executor": "@angular/build:application",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "defaultConfiguration": "production",
+      "options": {
+        "outputPath": "dist/apps/mfe-voice",
+        "browser": "apps/mfe-voice/src/main.ts",
+        "tsConfig": "apps/mfe-voice/tsconfig.app.json",
+        "assets": [
+          {
+            "glob": "fonts/*",
+            "input": "libs/assets/public"
+          },
+          {
+            "glob": "data/*.json",
+            "input": "libs/assets/public"
+          },
+          {
+            "glob": "data/lang/*.json",
+            "input": "libs/assets/public"
+          },
+          {
+            "glob": "icon.svg",
+            "input": "libs/assets/public"
+          },
+          {
+            "glob": "**/*",
+            "input": "apps/mfe-voice/public"
+          }
+        ],
+        "styles": [
+          "node_modules/@angular/material/prebuilt-themes/azure-blue.css",
+          "libs/ui/src/styles/vazhikaatti.css",
+          "apps/mfe-voice/src/styles.css"
+        ],
+        "polyfills": [
+          "es-module-shims"
+        ],
+        "optimization": {
+          "scripts": true,
+          "styles": {
+            "minify": true,
+            "inlineCritical": false
+          },
+          "fonts": false
+        }
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "900kb",
+              "maximumError": "2mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "8kb",
+              "maximumError": "16kb"
+            }
+          ],
+          "outputHashing": "all"
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      }
+    },
+    "serve-original": {
+      "continuous": true,
+      "executor": "@angular/build:dev-server",
+      "defaultConfiguration": "development",
+      "options": {
+        "port": 4202
+      },
+      "configurations": {
+        "production": {
+          "buildTarget": "mfe-voice:esbuild:production"
+        },
+        "development": {
+          "buildTarget": "mfe-voice:esbuild:development"
+        }
+      }
+    }
+  }
+}
