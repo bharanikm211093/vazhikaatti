@@ -193,3 +193,26 @@ test("late registration follows the law in force since 1 October 2026", async ()
   assert.match(rule(500), /District Magistrate/);
   assert.match(rule(800), /Judicial Magistrate/);
 });
+
+test("'have you applied already?' understands full sentences, not only the option words", async () => {
+  const { Conversation } = await import("../libs/core/src/lib/engine.js");
+  const fs = await import("node:fs");
+  const data = JSON.parse(fs.readFileSync(new URL("../libs/assets/public/data/services.json", import.meta.url), "utf8"));
+  for (const [said, id] of [["We have not applied yet", "no"], ["we haven't applied", "no"], ["no we didn't apply", "no"], ["yes we have applied", "waiting"], ["it was rejected", "rejected"]]) {
+    const c = new Conversation({ data, ai: { enabled: false }, getLang: () => "en", setLang: async () => {}, now: () => new Date("2026-11-30T10:00:00") });
+    c.start();
+    await c.input("My mother needs the old age pension");
+    await c.input("yes");
+    await c.input(said);
+    assert.equal(c.slots.applied_before?.value ?? c.slots.applied_before, id, said);
+  }
+});
+
+test("a spoken sentence leaves only the answer on the form", async () => {
+  const { answerOnly } = await import("../libs/core/src/lib/nlu.js");
+  for (const [said, kept] of [
+    ["I live in Chennai", "Chennai"], ["we live in Tamil Nadu.", "Tamil Nadu"], ["her name is Lakshmi", "Lakshmi"], ["My mother's name is Lakshmi", "Lakshmi"], ["it's Madurai", "Madurai"],
+    ["Coimbatore", "Coimbatore"], ["Lakshmi Murugan", "Lakshmi Murugan"], ["Isha", "Isha"], ["The Nilgiris", "The Nilgiris"],
+    ["मेरा नाम लक्ष्मी है", "लक्ष्मी"], ["हम चेन्नई में रहते हैं", "चेन्नई"], ["हेमा", "हेमा"], ["என் பெயர் லட்சுமி", "லட்சுமி"], ["என் மாவட்டம் சென்னை", "சென்னை"], ["பெயரன்", "பெயரன்"], ["my name is", "my name is"],
+  ]) assert.equal(answerOnly(said), kept, said);
+});

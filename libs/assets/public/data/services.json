@@ -765,7 +765,7 @@
             "ta": "இன்னும் இல்லை"
           },
           "keywords": [
-            "not yet",
+            "not applied", "have not applied", "haven't applied", "did not apply", "didn't apply", "आवेदन नहीं किया", "விண்ணப்பிக்கவில்லை", "not yet",
             "no",
             "first time",
             "never",
@@ -787,7 +787,7 @@
           "keywords": [
             "waiting",
             "pending",
-            "applied already",
+            "have applied", "i applied", "we applied", "she applied", "he applied", "applied already",
             "already applied",
             "इंतज़ार",
             "इंतजार",

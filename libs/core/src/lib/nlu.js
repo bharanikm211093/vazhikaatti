@@ -269,3 +269,20 @@ export function detectCommand(text) {
   }
   return null;
 }
+
+/**
+ * Keep only the answer of a spoken sentence: "I live in Chennai" -> "Chennai", "her name is Lakshmi" -> "Lakshmi".
+ * English, Hindi and Tamil lead-ins; anything else is kept as spoken.
+ */
+export function answerOnly(text) {
+  const full = String(text || "").trim().replace(/[.!?।]+$/u, "").trim();
+  const lead = [
+    /^(?:(?:i|we|he|she|they)\s+(?:live|lives|stay|stays|reside|resides|am|are|is)\s+(?:in|at|from)|(?:my|our|his|her|their|the)\s+(?:(?:full|mother's|father's|applicant's)\s+)?(?:name|state|district)\s+is|(?:the\s+)?name\s+is|it\s+is|it's|i\s+am|i'm\s+from)\s+(?:the\s+)?/iu,
+    /^(?:(?:मेरा|मेरी|मेरे|उनका|उसका|हमारा)\s+(?:पूरा\s+)?(?:नाम|राज्य|ज़िला|जिला)|(?:मैं|हम)\s+)/u,
+    /^(?:(?:என்|என்னுடைய|அவர்|அவருடைய|அம்மா)\s+)?(?:முழுப்\s*)?(?:பெயர்|மாநிலம்|மாவட்டம்)\s+/u,
+  ];
+  let out = full;
+  for (const r of lead) out = out.replace(r, "");
+  if (out !== full) out = out.replace(/\s+(?:है|में\s+रहता\s+हूँ|में\s+रहती\s+हूँ|में\s+रहते\s+हैं)$/u, "");
+  return out.trim() || full;
+}

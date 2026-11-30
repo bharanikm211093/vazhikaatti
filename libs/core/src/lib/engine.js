@@ -4,7 +4,7 @@
 import { LANGUAGES, getLanguage, t, L, cachedText } from "./i18n.js";
 import {
   parseYesNo, parseNumber, parseDate, daysSince, matchOption, detectServices,
-  detectLanguageSwitch, detectCommand, detectScript, keywordHit, normalize,
+  detectLanguageSwitch, detectCommand, detectScript, keywordHit, normalize, answerOnly,
 } from "./nlu.js";
 
 const LOW_CONFIDENCE = 0.6;
@@ -463,7 +463,7 @@ export class Conversation {
     const q = this.questions[qid];
     const expecting = { type: q.type, question: q.ask.en, options: (q.options || []).map((o) => o.label.en) };
     if (q.type === "text") {
-      const cleaned = text.replace(/^(my name is|name is|it is|it's|मेरा नाम|नाम|என் பெயர்|பெயர்)\s*/i, "").trim();
+      const cleaned = answerOnly(text.replace(/^(मेरा नाम|नाम|என் பெயர்|பெயர்)\s+/u, ""));
       return cleaned ? { value: cleaned } : null;
     }
     if (q.type === "yesno") {
