@@ -69,7 +69,7 @@ const LANGUAGE_CODES = services.languageCodes;
 // Angular SSR handler for the shell (built by `npm run build`).
 let shellHandler = null;
 if (existsSync(SHELL_SERVER)) {
-  process.env.NG_ALLOWED_HOSTS ??= ["localhost", "127.0.0.1", "*.localhost", ...(process.env.PUBLIC_HOST ? [process.env.PUBLIC_HOST] : [])].join(",");
+  process.env.NG_ALLOWED_HOSTS ??= ["localhost", "127.0.0.1", "*.localhost", ...(process.env.VERCEL ? ["*.vercel.app"] : []), ...(process.env.PUBLIC_HOST ? [process.env.PUBLIC_HOST] : [])].join(",");
   shellHandler = (await import(pathToFileURL(SHELL_SERVER).href)).reqHandler;
 }
 
@@ -127,7 +127,8 @@ function readJson(req, max = MAX_BODY) {
 const isShortString = (v, max) => typeof v === "string" && v.length > 0 && v.length <= max;
 
 async function handleApi(req, res, pathname) {
-  const ip = req.socket.remoteAddress || "unknown";
+  // On Vercel the caller's address is in x-real-ip, which Vercel itself sets.
+  const ip = (process.env.VERCEL && req.headers["x-real-ip"]) || req.socket.remoteAddress || "unknown";
 
   if (req.method === "GET") {
     if (pathname === "/api/health") return send(res, 200, { ok: true, ai: aiStatus(), stt: sttStatus(), shell: !!shellHandler });
@@ -232,7 +233,7 @@ const NOT_BUILT = `<!doctype html><meta charset="utf-8"><title>Vazhikaatti</titl
 <h1>Vazhikaatti | Wayfinder</h1><p>The frontend is not built yet. Run <code>npm run build</code>, then <code>npm start</code>,
 or use <code>docker compose up</code>, which does both.</p></body>`;
 
-const server = http.createServer(async (req, res) => {
+async function handler(req, res) {
   for (const [k, v] of Object.entries(SECURITY_HEADERS)) res.setHeader(k, v);
   const { pathname } = new URL(req.url, "http://localhost");
   try {
@@ -252,9 +253,12 @@ const server = http.createServer(async (req, res) => {
     if (status >= 500 && status !== 503) console.error(`[api] ${pathname}:`, error.message);
     return send(res, status, { error: message });
   }
-});
+}
 
-server.listen(PORT, () => {
+export default handler;
+
+// On Vercel, api/index.js calls the handler; everywhere else it listens on a port.
+if (!process.env.VERCEL) http.createServer(handler).listen(PORT, () => {
   const ai = aiStatus();
   console.log(`Vazhikaatti | Wayfinder running on http://localhost:${PORT}`);
   console.log(shellHandler ? "Frontend: Angular shell (SSR) + microfrontends from dist/apps" : "Frontend: not built yet (run npm run build)");
